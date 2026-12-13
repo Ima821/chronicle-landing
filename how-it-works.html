@@ -24,19 +24,32 @@
 .hw-cta h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 600; }
 @media (max-width: 760px) { .hw { padding-top: 112px; } .hw-h { font-size: 48px; } .hw-lead { font-size: 17px; } .hw-cta { padding: 96px 0 80px; } .hw-cta h2 { font-size: 40px; } }
 
-.a-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 80px; }
-.a-steps .hw-step { position: relative; min-height: calc(100svh - 64px); display: grid; align-content: center; opacity: .32; transition: opacity .4s; }
-.a-steps .hw-step.is-on { opacity: 1; }
-.a-steps .hw-step.is-on .hw-n { background: var(--berry); color: #0a0a0a; box-shadow: none; }
-.a-stick { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; align-content: center; }
-.a-stage { position: relative; display: grid; }
-.a-sc { grid-area: 1 / 1; opacity: 0; translate: 0 12px; transition: opacity .45s, translate .6s var(--ease); }
-.a-sc.is-on { opacity: 1; translate: 0 0; }
-.a-inline { display: none; }
-.hw-intro { padding-bottom: 0; }
-@media (min-width: 901px) { .hw { padding-top: 112px; } .hw-h { font-size: clamp(48px, 5vw, 72px); } .hw-lead { margin-top: 14px; } .a-grid { margin-top: calc(-1 * (100svh - 64px) / 2 + 300px); } }
-.a-steps .hw-step:last-child { min-height: calc(100svh - 64px); }
-@media (max-width: 900px) { .a-grid { grid-template-columns: 1fr; gap: 0; } .a-stick { display: none; } .a-steps .hw-step { opacity: 1; min-height: 0; padding: 64px 0 0; } .a-inline { display: block; margin-top: 28px; } .hw-intro { padding-bottom: 0; } }
+.hw-intro { text-align: center; display: grid; justify-items: center; }
+.hw-intro .hw-lead { margin-inline: auto; }
+@media (min-width: 901px) { .hw { padding-top: 168px; } .hw-h { font-size: clamp(56px, 5.4vw, 80px); } }
+.hwp { height: 400svh; margin-top: 24px; }
+.hwp__in { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; align-items: center; }
+.hwp__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 80px; align-items: center; }
+.p-ts { display: grid; }
+.p-t h2 { margin-top: 18px; font-size: clamp(30px, 2.8vw, 42px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+.p-t p { margin-top: 14px; max-width: 24em; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.p-t { grid-area: 1 / 1; align-self: center; opacity: 0; translate: 0 10px; transition: opacity .35s, translate .5s var(--ease); pointer-events: none; }
+.p-t.is-on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .1s; }
+.p-t .hw-n, .m-step .hw-n { background: var(--berry); color: #0a0a0a; box-shadow: none; }
+.p-bars { display: flex; gap: 8px; margin-top: 40px; }
+.p-bar { width: 48px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.p-bar i { display: block; height: 3px; border-radius: 3px; background: #2a2a2a; transition: background .3s; }
+.p-bar:hover i { background: #444; } .p-bar.is-on i { background: var(--berry); }
+.a-stage { display: grid; }
+.a-sc { grid-area: 1 / 1; opacity: 0; transition: opacity .4s; } .a-sc.is-on { opacity: 1; }
+.m-list { display: none; }
+@media (max-width: 900px) {
+  .hwp { display: none; }
+  .m-list { display: grid; gap: 64px; margin-top: 48px; }
+  .m-step h2 { margin-top: 16px; font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; }
+  .m-step p { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .m-step [data-scene] { margin-top: 24px; }
+}
 </style>
 </head>
 <body class="bp-body">
@@ -51,36 +64,43 @@
   <div class="nav__bar">
     <a class="logo" href="./"><img src="assets/chronicle-icon.png" width="28" height="28" alt="">Chronicle</a>
     <nav class="nav__right" aria-label="Main">
-      <a class="nav__link" href="./#how">How it works</a>
+      <a class="nav__link is-current" href="how-it-works" aria-current="page">How it works</a>
       <a class="nav__link" href="privacy">Privacy</a>
       <a class="btn btn--sm btn--light" href="signin">Sign in</a>
       <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
     </nav>
   </div>
   <div class="nav__sheet" id="navSheet" hidden>
-    <a href="./#how">How it works</a>
+    <a class="is-current" href="how-it-works" aria-current="page">How it works</a>
     <a href="privacy">Privacy</a>
   </div>
 </header>
 <main id="main" class="hw">
-<div class="wrap hw-intro"><h1 class="hw-h">How Chronicle <span class="serif berry">works.</span></h1><p class="hw-lead">Save good work the moment it happens, without leaving what you’re doing.</p></div>
-  <div class="wrap a-grid">
-    <div class="a-steps">
-      <div class="hw-step" data-i="0"><span class="hw-n">1</span><h2>Press Shift twice.</h2><p>Chronicle opens over whatever app you’re in.</p><div class="a-inline" data-scene="keys"></div></div>
-      <div class="hw-step" data-i="1"><span class="hw-n">2</span><h2>Highlight the good work.</h2><p>A Slack message, an email, a Linear issue. Anything that shows you did well.</p><div class="a-inline" data-scene="highlight"></div></div>
-      <div class="hw-step" data-i="2"><span class="hw-n">3</span><h2>Chronicle sorts it.</h2><p>AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p><div class="a-inline" data-scene="sort"></div></div>
-      <div class="hw-step" data-i="3"><span class="hw-n">4</span><h2>Watch your year build.</h2><p>Every save lands on your timeline, ready for your next review, interview or CV.</p><div class="a-inline" data-scene="timeline"></div></div>
-    </div>
-    <div class="a-stick"><div class="a-stage"><div class="a-sc is-on" data-scene="keys"></div><div class="a-sc" data-scene="highlight"></div><div class="a-sc" data-scene="sort"></div><div class="a-sc" data-scene="timeline"></div></div></div>
-  </div>
+<div class="wrap hw-intro"><h1 class="hw-h">How Chronicle <span class="serif berry">works.</span></h1><p class="hw-lead">Save good work the moment it happens, effortlessly.</p></div>
+<section class="hwp" aria-label="Four steps">
+  <div class="hwp__in"><div class="wrap hwp__grid">
+    <div class="hwp__copy"><div class="p-ts"><div class="p-t is-on" data-i="0"><span class="hw-n">1</span><h2>Press Shift twice.</h2><p>Chronicle opens over whatever app you’re in.</p></div><div class="p-t" data-i="1"><span class="hw-n">2</span><h2>Highlight the good work.</h2><p>A Slack message, an email, a Linear issue. Anything that shows you did well.</p></div><div class="p-t" data-i="2"><span class="hw-n">3</span><h2>Chronicle sorts it.</h2><p>AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p></div><div class="p-t" data-i="3"><span class="hw-n">4</span><h2>Watch your year build.</h2><p>Every save lands on your timeline, ready for your next review, interview or CV.</p></div></div><div class="p-bars"><button type="button" class="p-bar is-on" data-i="0" aria-label="Step 1: Press Shift twice."><i></i></button><button type="button" class="p-bar" data-i="1" aria-label="Step 2: Highlight the good work."><i></i></button><button type="button" class="p-bar" data-i="2" aria-label="Step 3: Chronicle sorts it."><i></i></button><button type="button" class="p-bar" data-i="3" aria-label="Step 4: Watch your year build."><i></i></button></div></div>
+    <div class="a-stage"><div class="a-sc is-on" data-scene="keys"></div><div class="a-sc" data-scene="highlight"></div><div class="a-sc" data-scene="sort"></div><div class="a-sc" data-scene="timeline"></div></div>
+  </div></div>
+</section>
+<div class="wrap m-list"><div class="m-step"><span class="hw-n">1</span><h2>Press Shift twice.</h2><p>Chronicle opens over whatever app you’re in.</p><div data-scene="keys"></div></div><div class="m-step"><span class="hw-n">2</span><h2>Highlight the good work.</h2><p>A Slack message, an email, a Linear issue. Anything that shows you did well.</p><div data-scene="highlight"></div></div><div class="m-step"><span class="hw-n">3</span><h2>Chronicle sorts it.</h2><p>AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p><div data-scene="sort"></div></div><div class="m-step"><span class="hw-n">4</span><h2>Watch your year build.</h2><p>Every save lands on your timeline, ready for your next review, interview or CV.</p><div data-scene="timeline"></div></div></div>
 <div class="wrap"><section class="hw-cta"><h2>Start your brag file <span class="serif berry">today.</span></h2><a class="btn btn--lg" href="beta">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></section></div>
 </main>
 <footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle</p><a href="./"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
 <script src="beta.js"></script>
 <script src="how-kit.js"></script>
-<script>(() => { const steps = [...document.querySelectorAll('.a-steps .hw-step')], sc = [...document.querySelectorAll('.a-sc')], wrapEl = document.querySelector('.a-steps'); let cur = -1;
-  const set = (i) => { if (i === cur) return; cur = i; steps.forEach((s, j) => s.classList.toggle('is-on', j === i)); sc.forEach((s, j) => s.classList.toggle('is-on', j === i));  HowKit.play(sc[i]); };
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); steps.forEach((s) => io.observe(s)); set(0);
-  const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) HowKit.play(e.target); }), { threshold: .5 }); document.querySelectorAll('.a-inline').forEach((s) => io2.observe(s)); })();</script>
+<script>(() => {
+  const pin = document.querySelector(".hwp"), ts = [...document.querySelectorAll('.p-t')], sc = [...document.querySelectorAll('.a-sc')], bars = [...document.querySelectorAll('.p-bar')];
+  let cur = 0, loop, seen = false;
+  const run = () => { clearInterval(loop); HowKit.play(sc[cur]); loop = setInterval(() => HowKit.play(sc[cur]), 6500); };
+  const set = (i) => { if (i === cur) return; cur = i; [ts, sc, bars].forEach((g) => g.forEach((el, j) => el.classList.toggle('is-on', j === i))); run(); };
+  const top = () => pin.getBoundingClientRect().top + scrollY - 64;
+  const step = () => (pin.offsetHeight - (innerHeight - 64)) / 4;
+  addEventListener('scroll', () => { if (!pin.offsetHeight) return; set(Math.max(0, Math.min(3, Math.floor((scrollY - top()) / step())))); }, { passive: true });
+  bars.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: top() + step() * i + 2, behavior: 'smooth' })));
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; setTimeout(run, 400); } }), { threshold: .35 }).observe(pin.querySelector('.hwp__in'));
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) HowKit.play(e.target); }), { threshold: .5 });
+  document.querySelectorAll('.m-list [data-scene]').forEach((el) => io2.observe(el));
+})();</script>
 </body>
 </html>
