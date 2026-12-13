@@ -1084,3 +1084,15 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 /* nav buttons sized like Roma: 34px tall, 16px sides, 13.5px medium */
 .nav .btn--sm { height: 34px; padding: 0 16px; font-size: 13.5px; font-weight: 500; letter-spacing: 0; }
 @media (max-width: 760px) { .nav__menu { width: 34px; height: 34px; } }
+/* footer on phones: compact brand, two even columns, a hairline above the © row, smaller round buttons */
+@media (max-width: 760px) {
+  .foot { padding-top: 48px; }
+  .foot__grid { gap: 36px 24px; }
+  .foot__brand p { margin-top: 8px; font-size: 15px; }
+  .foot__col { gap: 0; }
+  .foot__col p { margin-bottom: 6px; }
+  .foot__col a { padding: 7px 0; font-size: 16px; }
+  .foot__base { margin-top: 40px; padding: 0 0 32px; }
+  .foot__base .wrap { border-top: 1px solid var(--line); padding-top: 20px; }
+  .foot__social, .foot__end .totop { width: 40px; height: 40px; }
+}

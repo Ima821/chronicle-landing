@@ -143,7 +143,8 @@
     const showCard = (f) => {
       card.innerHTML = `<div class="k" data-t="${f.t}"><span class="chip" data-t="${f.t}">${KIND[f.t]}</span><p class="k__t">${f.title}</p><p class="ev"><svg><use href="#i-clip"/></svg>${f.ev} attached · ${f.d}</p></div>`;
       const sr = stage.getBoundingClientRect(), pe = f.el.getBoundingClientRect(), w = card.offsetWidth;
-      card.style.left = clamp(pe.left - sr.left - w / 2, 8, sr.width - w - 8) + 'px';
+      const g = Math.max(8, ($('.year__count') || stage).getBoundingClientRect().left - sr.left); // keep the card inside the page edges
+      card.style.left = clamp(pe.left - sr.left - w / 2, g, sr.width - w - g) + 'px';
       card.style.top = Math.max(34, pe.top - sr.top - card.offsetHeight - 22) + 'px';
       card.classList.add('show');
     };
