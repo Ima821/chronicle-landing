@@ -1,9 +1,5 @@
 /* Chronicle landing page. No dependencies. */
 (() => {
-  // Where footer "Request access" emails go. Set before the page goes live
-  // (a Formspree, Tally or your own endpoint that accepts a POST with { email }).
-  const FORM_ENDPOINT = '';
-
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
@@ -25,26 +21,8 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // ---------- footer form ----------
-  for (const form of $$('[data-join]')) {
-    const msg = $('.join__msg', form), input = $('input', form), btn = $('button', form);
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      msg.classList.remove('is-err', 'is-ok');
-      if (!input.value.trim() || !input.checkValidity()) { msg.textContent = 'Enter an email address so we can reach you.'; msg.classList.add('is-err'); input.focus(); return; }
-      btn.disabled = true; btn.textContent = 'Sending…';
-      try {
-        if (FORM_ENDPOINT) {
-          const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: input.value.trim() }) });
-          if (!r.ok) throw new Error(r.status);
-        }
-        form.classList.add('is-sent'); msg.classList.add('is-ok'); msg.textContent = 'Thanks. We’ll be in touch.';
-      } catch {
-        btn.disabled = false; btn.textContent = 'Request access';
-        msg.classList.add('is-err'); msg.textContent = 'That didn’t go through. Please try again.';
-      }
-    });
-  }
+  // the email forms ([data-join]) are handled by beta.js, shared with the beta and sign-in pages
+  window.__chronicleNav = true;
 
   // ---------- hero: a year of work, saved as it happens ----------
   (() => {

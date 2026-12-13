@@ -28,6 +28,7 @@
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="m4 17 5-5 4 4 3-3 4 4M3 3l18 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fafafa" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -54,8 +55,7 @@
 
       <a class="nav__link" href="#how">How it works</a>
       <a class="nav__link" href="#privacy">Privacy</a>
-      <!-- SIGN_IN_URL -->
-      <a class="btn btn--sm btn--light" href="#signin">Sign in</a>
+      <a class="btn btn--sm btn--light" href="signin.html">Sign in</a>
       <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
     </nav>
   </div>
@@ -73,9 +73,8 @@
     <div class="hero__copy">
       <h1><span class="ln">A brag file that</span> <span class="ln berry serif">writes itself.</span></h1>
       <p class="lead">Highlight good work anywhere on your Mac.<br class="br"> Chronicle saves it to your brag&nbsp;file.</p>
-      <!-- DOWNLOAD_URL: replace href with the .dmg link -->
       <div class="cta">
-      <a class="btn btn--lg" href="#download" data-download><img class="apple" src="assets/apple.svg" alt="" width="15" height="18">Download the macOS app</a>
+      <a class="btn btn--lg" href="beta.html">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="req">For Apple silicon Macs on macOS&nbsp;13 or later</p>
       </div>
     </div>
@@ -279,11 +278,10 @@
     <div class="end__mark" id="endMark" data-dots="32bae6d6de 37cafbf2f7 26daffffff 31eaffffff 21faffffff 26gaffffff 32haffffff 22iaffffff 28jaffffff 19kaffffff 25laffffff 32maffffff 24naffffff 30oaffffff 22paffffff 29qafffeff 37rafbf1f7 29sae6d6de 35abe8d1db 25bbffffff 29cbffedf6 33dbffecf4 24ebffedf5 28fbfff0f6 18gbfcf4f6 24hbfff4f7 29ibffeef6 20jbffeef5 26kbffeef5 17lbffeef5 24mbffedf5 30nbffedf5 22obffecf4 29pbffebf4 22qbffeaf3 29rbffecf4 36sbffffff 29tbe8d1db 28acfeebf6 32bcffebf5 22ccfde9f2 26dcfeebf5 30ecfcebf3 20fcf4d2e4 25gcf1afd6 16hcf1c0dc 21icfbeaf2 26jcffeef6 18kcfeeef5 24lcfeedf5 16mcfeedf5 22ncfeecf4 29ocfeebf4 22pcfeeaf4 29qcfee9f3 22rcfde7f1 29scffe9f4 37tcfeeaf6 35adfff6ff 25bdfde6f1 29cdfee8f3 18ddfeecf5 23edfadbec 27fdf7aad7 17gdf2add6 70hdea77bd 13idf2b8da 18jdfff6f9 24kdfeebf4 16ldfeecf5 22mdfeebf4 15ndfeeaf4 21odfee9f3 29pdfee8f3 21qdfee7f2 29rdfee6f2 22sdfde4ef 29tdfff4ff 28aefff4fe 32befde4f0 22cefee6f2 26defee8f3 16eefee8f3 20fef6c7e2 24gef9add9 66hef78ecd 20ieef8fc9 11jefbebf2 16keffecf5 22lefeebf4 15mefeeaf4 21nefee9f3 14oefee8f3 21pefee6f2 29qefee5f1 22refee3f0 29sefde1ef 22tefff1ff 21affff1ff 25bffde2ef 29cffee4f1 18dffee5f2 23effdeaf3 12fffccde8 17gfd6aec6 21hfc9aebe 12ifefa3d2 17jffce4f2 8kffeedf5 15lffeeaf4 21mffee9f3 14nffee7f2 21offee6f2 14pffee4f1 21qffee3f0 29rffee1ef 22sffddfed 30tfffeeff 29agffefff 18bgfce0ee 22cgfde2f0 26dgfde3f0 16egffebf7 20fge5d1db 9ggd5d4d5 14hge9e9e7 18igd1c8cc 9jgfff2fb 15kgfce9f2 7lgfde8f2 14mgfde7f2 21ngfee5f2 14ogfee4f1 21pgfde2f0 15qgfee0ef 22rgfedfee 30sgfcdcec 24tgffebfd 23ahffecfe 26bhfcdeed 16chfde0ef 20dhfde1ef 23ehffe9f6 13fhe7cedc 17ghdfdadc 6hhffffff 11ihcdbcc4 16jhffeaf7 7khffeef8 13lhffeef9 6mhffe8f4 14nhfee4f1 21ohfee2f0 15phfde0ef 22qhfddeee 16rhfddced 24shfcd9eb 32thffe7fb 31aiffe9fc 20bifcdbec 24cifddeee 13difee0ef 17eiffe4f1 20fifadeed 10gicdc0c6 13hiffffff 3iic8bbbf 8jibca4b1 13kie0c5d4 6lidcbfcf 13mif1d3e3 7nifce1ef 15oifee0ef 22pifdddee 16qifddbec 24rifdd9eb 17sifcd6e9 25tiffe4fa 25ajffe5fa 29bjfcd7ea 18cjfddaec 21djfddced 11ejfcdeed 14fjffe5f4 18gjd0bbc6 7hjf9f4f2 11ijd6cecd 0jje3d9d6 6kjb6a1a7 13ljd0a4ae 7mjbb93a1 15njb97f9b 8ojd8abc2 16pjffdff0 24qjfcd6e9 18rjfdd5e9 26sjfbd2e7 19tjffe0f7 19akffdff7 23bkfbd2e7 26ckfdd5e9 16dkfdd8eb 19ekfcd9eb 8fkffe3f3 12gkeaccdc 16hke2d8d8 5ikfdfaf5 9jkffebea 0kkf4d0d4 8lkffcbd5 16mkda98a9 81nkea72a9 88okcc6fa0 11pkf3d2e3 18qkfed3e9 26rkfcd0e6 20skfbcde4 28tkffdaf5 28alffd9f4 17blfbcde5 21clfcd0e7 25dlfcd2e8 14elfdd6ea 17flfbd3e8 7gld1a8c0 11hlbdacb3 15ilfffbf6 5jlfee0e2 11klffcfd7 3llfeb9c8 11mlff9bc1 91nlff74bc 83old7499b 20plddb1c9 13qlffd3eb 21rlfac9e3 29slfac7e1 22tlffd5f2 23amffd3f1 26bmfac7e2 16cmfbcae4 20dmfbcde5 23emfccfe8 13fmceaebf 17gmd8cecf 6hme2d9d8 11imfeebea 16jmffd6db 7kmfec3ce 13lmfea9c2 80mmf982b9 87nmf960b4 94ome62ca0 15pmc97dac 22qmffd2e9 16rmf9c2df 24smf9c2df 32tmffcfef 32anffcced 21bnf9c1de 25cnfbc4e0 15dnfbc7e2 18enfbc6e3 22fnc8afbb 12gnfffef6 17hnfffcf9 7infedde0 12jnffccd4 18knffb7c7 10lnfc94be 90mnf86db5 83nnf44bae 90oneb19a4 96pnc5559e 17qnfacbe1 25rnfabcdd 18snf9bbdc 26tnffcaed 27aoffc5ea 31bof8b9db 20cof9bddd 24dofabfdd 14eofcc4e2 18foeeb9d6 22goc6aab7 13hoe8d8d6 17ioffdbe1 8jofec1cc 14kofda4c1 94lofa7eb9 86mof659b0 93nof037ab 85ooe70ca1 92poc55ca0 27qofbc5e0 20rof9b5d9 28sof8b7d9 21toffc5ea 22apfebfe7 26bpf7b2d7 30cpf8b5d9 20dpf9b8da 24epf9b9db 14fpfdbfe0 18gpf7b9dc 23hpcd9fb6 14ipd7acb5 19jpffb6c8 83kpff92c0 90lpf86bb5 96mpf348ad 88npf622ae 95opd20993 16ppd28cb4 23qpffbbde 30rpf7b1d6 24spf7b2d7 31tpfebfe7 32aqffbae4 22bqf6add4 26cqf8aed5 30dqf8b0d6 20eqf8b2d7 24fqf7b3d7 15gqf9b6d9 20hqffbadf 25iqdba1c0 16jqc987a2 93kqe970ac 85lqf54dad 92mqec26a5 99nqd30c94 91oqc15c9c 26pqf6b4d6 18qqf8acd5 26rqf8aed5 33sqf6add4 26tqffb9e4 28arfaabd5 32brf9aad4 22crf6a8d1 26drf7a9d2 30erf7a9d3 20frf7abd4 25grf7acd4 16hrf6acd3 21irfeb2db 26jreda8cf 18krcf86ae 95lrca65a0 88mrc85ca0 22nrd183b1 29orf5b0d4 22prf9a9d4 29qrf7a9d2 22rrf6a8d1 29srf9aad4 37trfaabd5 38asef9dc9 28bsffb5e6 32csf6a4d0 22dsf5a3cf 26esf5a3d0 31fsf5a3d0 21gsf5a3d0 26hsf5a4d0 17isf4a3cf 23jsf8a5d2 29ksfbaad6 20lsf6abd3 26msf8add4 18nsfcabd6 25osf6a2d0 32psf5a3cf 25qsf5a3cf 32rsf6a4d0 25ssffb5e6 32tsef9dc9 38btf29dca 28ctf9a2d2 32dtffa9db 22etffaadc 27ftffaadc 32gtffaadc 23htffaadc 28itffaadc 19jtffa9dc 25ktffa8db 31ltffa8db 23mtffa8db 29ntffa8db 21otffaadc 28ptffaadc 35qtffa9db 28rtf9a2d2 35stf29dca"><img src="assets/chronicle-icon.png" width="64" height="64" alt=""><span class="end__dots" aria-hidden="true"></span></div>
     <h2>Start your brag file <span class="serif berry">today.</span></h2>
     <p class="sub">You’re doing work worth remembering right now.</p>
-    <!-- FORM_ENDPOINT: set in app.js before going live -->
-    <form class="join" data-join novalidate>
+    <form class="join" data-join="footer" novalidate>
       <label class="sr" for="email">Email</label>
       <input id="email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
-      <button class="btn" type="submit">Request access</button>
+      <button class="btn" type="submit">Join private beta</button>
       <p class="join__msg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -307,12 +305,11 @@
       <p>Product</p>
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
-      <a href="#download" data-download>Download for Mac</a>
     </nav>
     <nav class="foot__col" aria-label="Account">
       <p>Account</p>
-      <a href="#signin">Sign in</a>
-      <a href="#get">Request access</a>
+      <a href="signin.html">Sign in</a>
+      <a href="beta.html">Join private beta</a>
     </nav>
     <!-- SOCIAL: replace each href with your own profile -->
     <nav class="foot__col" aria-label="Social">
@@ -326,5 +323,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="beta.js"></script>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in to Chronicle</title>
+<meta name="description" content="You sign in to Chronicle inside the Mac app. New here? Join the private beta.">
+<meta property="og:title" content="Sign in to Chronicle">
+<meta property="og:description" content="You sign in to Chronicle inside the Mac app. New here? Join the private beta.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" href="assets/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bp-body">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M15.5 7.5 9 14a2 2 0 0 0 2.8 2.8l7-7a4 4 0 0 0-5.6-5.6l-7 7a6 6 0 0 0 8.5 8.5l5.3-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="logo" href="index.html"><img src="assets/chronicle-icon.png" width="28" height="28" alt="">Chronicle</a>
+    <nav class="nav__right" aria-label="Main">
+      <a class="nav__link" href="index.html#how">How it works</a>
+      <a class="nav__link" href="index.html#privacy">Privacy</a>
+      <a class="btn btn--sm" href="beta.html">Join private beta</a>
+      <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#privacy">Privacy</a>
+  </div>
+</header>
+
+<main id="main" class="bp bp--signin">
+  <div class="wrap bp__grid" data-stage>
+    <div class="bp__copy">
+      <div class="bp-pre">
+        <h1 class="bp-h">Welcome <span class="serif berry">back.</span></h1>
+        <p class="bp-sub">You sign in to Chronicle inside the Mac app, where your brag file lives.</p>
+        <div class="bp-mac">
+          <img src="assets/chronicle-icon.png" width="44" height="44" alt="">
+          <p><b>Already in the beta?</b>Open Chronicle on your Mac.</p>
+        </div>
+        <p class="bp-or"><span>New here?</span></p>
+        <form class="bp-form" data-join="signin" novalidate>
+          <label class="sr" for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn" type="submit">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="join__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+        <div class="bp-done">
+          <p class="bp-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></p>
+          <h2 class="bp-h" tabindex="-1" data-done-head>You’re <span class="serif berry">on the list.</span></h2>
+          <p class="bp-sub">Thanks for being in touch. We’ll email <b data-email>you</b> when your invite is ready.</p>
+          <a class="btn btn--ghost bp-back" href="index.html"><svg class="ico"><use href="#i-back"/></svg>Back to Chronicle</a>
+        </div>
+    </div>
+    <div class="bp__art">
+      <div class="bp-file" aria-hidden="true">
+        <p class="bp-file__h"><img src="assets/chronicle-icon.png" width="20" height="20" alt="">Your brag file<span><b data-count>12</b> saved this year</span></p>
+        <div class="bp-new"><div>
+          <div class="bp-e bp-e--new"><span class="sv-saved"><img src="assets/chronicle-icon.png" width="16" height="16" alt="">Saved to Chronicle</span>
+            <p class="bp-e__t">Joined the Chronicle private beta</p><p class="bp-e__ev"><svg><use href="#i-clip"/></svg><span data-email>you@email.com</span> · Today</p></div>
+        </div></div>
+        <div class="bp-e"><span class="chip" data-t="outc">Outcome</span><p class="bp-e__t">Grew article reads by 84% in 30 days</p><p class="bp-e__ev"><svg><use href="#i-clip"/></svg>Analytics report · Apr 28</p></div>
+        <div class="bp-e"><span class="chip" data-t="done">Completed work</span><p class="bp-e__t">Shipped the website launch, all 12 tasks complete</p><p class="bp-e__ev"><svg><use href="#i-clip"/></svg>Linear project · Jul 18</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle</p><a href="index.html"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
+<script src="beta.js"></script>
+</body>
+</html>
