@@ -254,7 +254,7 @@
   (() => {
     const cmp = $('#frCmp'); if (!cmp) return;
     const pings = $('#frPings'), seg = $$('.fr__seg button');
-    let dragging = false, swept = false, v = 58;
+    let dragging = false, swept = false, v = 58, touched = false, chain = 0;
     const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.style.setProperty('--xn', v); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
     const at = (e) => { const r = cmp.getBoundingClientRect(); set(clamp(((e.clientX - r.left) / r.width) * 100, 3, 97)); };
     const mobile = () => innerWidth <= 760;
@@ -267,11 +267,12 @@
       if (!dragging) return;
       if (mobile()) set(clamp(v0 + ((e.clientX - x0) / cmp.offsetWidth) * 100, 0, 100)); else at(e); });
     const stop = () => { dragging = false; armed = false; };
-    cmp.addEventListener('pointerup', stop); cmp.addEventListener('pointercancel', stop);
+    const snap = () => { if (mobile() && dragging) { cmp.classList.add('glide'); set(v > 50 ? 100 : 0); } };
+    cmp.addEventListener('pointerup', () => { snap(); stop(); }); cmp.addEventListener('pointercancel', stop);
     cmp.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') set(v - 5); if (e.key === 'ArrowRight') set(v + 5); });
-    seg.forEach((b) => b.addEventListener('click', () => { cmp.classList.add('glide'); set(+b.dataset.x); }));
-    let touched = false, chain = 0; cmp.addEventListener('pointerdown', () => { if (mobile()) touched = true; });
-    if (mobile()) set(50);
+    seg.forEach((b) => b.addEventListener('click', () => { touched = true; cmp.classList.add('glide'); set(+b.dataset.x); }));
+    cmp.addEventListener('pointerdown', () => { if (mobile()) touched = true; });
+    if (mobile()) set(100);
     const list = $('#frList'); if (list) { const edge = () => list.classList.toggle('end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
       list.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); if ('ResizeObserver' in window) new ResizeObserver(edge).observe(list); edge(); }
 
@@ -294,14 +295,12 @@
     };
     inView(cmp, (on) => {
       if (!on) { run.alive = false; return; }
-      nag();
+      run = { alive: true };
       // one slow sweep the first time, so both sides are seen
       if (RM) return; if (swept && !mobile()) return; if (swept && touched) return; swept = true;
       if (mobile()) { // phones: the line rests in the middle and nudges left and right every few seconds until touched
-        const id = ++chain; const nudge = () => { if (touched || id !== chain || !run.alive) return; const t0 = performance.now();
-          const step = (now) => { if (dragging || touched || id !== chain) return; const k = clamp((now - t0) / 2400); set(50 + 30 * Math.sin(k * Math.PI * 2) * (1 - k * .5)); if (k < 1) requestAnimationFrame(step); else { set(50); setTimeout(nudge, 4000); } };
-          requestAnimationFrame(step); };
-        setTimeout(nudge, 700); return; }
+        const id = ++chain; const flip = () => { if (touched || dragging || id !== chain || !run.alive) return; cmp.classList.add('glide'); set(v > 50 ? 0 : 100); setTimeout(flip, 3600); };
+        setTimeout(flip, 1600); return; }
       const t0 = performance.now();
       const step = (now) => { if (dragging) return; const k = clamp((now - t0) / 3400); set(58 + 30 * Math.sin(k * Math.PI * 2) * (1 - k)); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);

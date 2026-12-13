@@ -985,3 +985,16 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 @media (max-width: 760px) { .end .form-note, .bj .form-note { padding-left: 18px; } }
 .bj .bp-form .join__msg, .join__msg { text-align: left; padding-left: 22px; }
 @media (max-width: 760px) { .bj .bp-form .join__msg, .join__msg { padding-left: 18px; } }
+
+/* "A brag file without stress": centred header, one toggle, no repeated labels or notifications */
+.fr__head { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0; }
+.fr__sub { margin-inline: auto; }
+.fr__seg { display: flex; gap: 4px; padding: 4px; margin-top: 32px; border-radius: 12px; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px var(--line); justify-self: center; }
+.fr__seg button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 500 14px "Onest", sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.fr__seg button:hover { color: var(--ink); }
+.fr__seg button.on { background: rgb(255 255 255 / .09); color: var(--ink); }
+.fr__lbl, .fr__pings { display: none !important; }
+@media (max-width: 760px) { .fr__seg { margin-top: var(--hd); } }
+@media (min-width: 761px) { .fr__star { left: calc(29% - min(190px, 15%)); top: 68px; } }
+@media (min-width: 761px) and (max-width: 1180px) { .fr__star { left: calc(29% - 15.5%); } }
+@media (max-width: 760px) { .fr__knob { display: none !important; } }
