@@ -608,7 +608,7 @@ svg use { pointer-events: none; }
 .nt__heart svg { width: 100%; height: 100%; fill: #fafafa; }
 .nt__p p { text-wrap: balance; }
 
-@media (max-width: 760px) { :root { --sp: 40px; --hd: 32px; } }
+@media (max-width: 760px) { :root { --sp: 80px; --hd: 32px; } }
 
 /* the thread: a step marker between every chapter, so the page reads as one story */
 .thread { --k: 0; position: relative; height: 0; z-index: 3; pointer-events: none; }
@@ -621,3 +621,13 @@ svg use { pointer-events: none; }
 .thread.done b { opacity: 1; scale: 1; }
 .thread svg { width: 16px; height: 16px; fill: none; stroke: var(--berry); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { .thread b { width: 28px; height: 28px; } .thread svg { width: 12px; height: 12px; } .thread span { height: 16px; } }
+
+/* phones: every heading 48px and centred, hero copy centred with it */
+@media (max-width: 760px) {
+  .hero h1, .ask h2, .fr h2, .sv-h2, .pv h2, .end h2 { font-size: 48px; line-height: 1.08; text-align: center; margin-inline: auto; }
+  .hero h1 .ln, .ask h2 .ln { white-space: normal; }
+  .ask h2 .serif { font-size: .6em; line-height: 1.15; }
+  .hero__copy { text-align: center; } .hero .lead { margin-inline: auto; }
+  .ask__head, .fr__head { justify-items: center; text-align: center; } .ask__tabs { justify-self: center; }
+  .fr__sub { margin-inline: auto; }
+}
