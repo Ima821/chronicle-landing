@@ -333,7 +333,7 @@
   (() => {
     const list = $('#svList'); if (!list) return;
     const btns = $$('button', list), stage = $('#svStage'), ent = $('#svEnt'), mos = $$('.sv-mo', stage);
-    let shown = 0; const fit = () => { stage.style.setProperty('--sh', innerWidth <= 760 ? mos[shown].offsetHeight + 44 + 'px' : ''); };
+    let shown = 0; const fit = () => { stage.style.setProperty('--sh', mos[shown].offsetHeight + 44 + 'px'); };
     if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); mos.forEach((m) => ro.observe(m)); }
     addEventListener('resize', fit);
     const E = [['Shipped the website launch, all 12 tasks complete', 'Linear project · Jul 18'], ['Grew article reads by 84% in 30 days', 'Analytics report · Apr 28'],

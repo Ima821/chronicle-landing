@@ -743,3 +743,13 @@ svg use { pointer-events: none; }
 .nt__pf::before, .nt__pf i { display: none; }
 .nt__pf svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 761px) { .hero .req { margin-top: 20px; } }
+/* Save: the card hugs each moment at every width (like the hero's brag file), and grows when "Saved to Chronicle" arrives */
+.sv-grid { align-items: start; }
+.sv-panel { height: auto; grid-template-rows: auto; gap: 0; }
+.sv-stage { height: var(--sh, 420px); transition: height .5s var(--ease); }
+.sv-stage .sv-mo { inset: 22px 22px auto 22px; }
+.sv-stage .sv-mo__tasks { flex: none; }
+.sv-stage .sv-spark { flex: none; height: 170px; min-height: 0; }
+.sv-ent { margin-top: 0; max-height: 0; padding-block: 0; overflow: hidden; transition: max-height .5s var(--ease), margin-top .5s var(--ease), padding .5s var(--ease), opacity .3s; }
+.sv-ent.on { max-height: 200px; margin-top: 14px; padding-block: 14px; }
+@media (max-width: 760px) { .sv-stage .sv-spark { height: 110px; } }
