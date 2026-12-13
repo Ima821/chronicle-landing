@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chronicle: a brag file that writes itself, for Mac</title>
+<meta name="description" content="Capture your accomplishments as they happen. Chronicle documents them for you, so your next review, interview or CV starts with evidence.">
+<meta property="og:title" content="Chronicle: a brag file that writes itself">
+<meta property="og:description" content="Highlight good work anywhere on your Mac. Chronicle saves it to your brag file.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" href="assets/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<!-- Accent italic: Instrument Serif (free) stands in for Exposure (205TF, licence needed). Add Exposure's @font-face and it takes over: see --serif in styles.css. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sv-ck" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M15.5 7.5 9 14a2 2 0 0 0 2.8 2.8l7-7a4 4 0 0 0-5.6-5.6l-7 7a6 6 0 0 0 8.5 8.5l5.3-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6 16l4-5 3.5 3L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5v-3.5a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="m4 17 5-5 4 4 3-3 4 4M3 3l18 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fafafa" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- The work moments the hero plays through. data-f is where in the year it happens (0 = 1 Jan, 1 = 31 Dec). -->
+<template id="moments">
+  <div class="m" data-t="recog" data-f="0.12" data-d="Feb 14" data-title="Praised for the new onboarding" data-ev="Slack message">
+    <p class="m__app"><img src="assets/Slack.png" width="16" height="16" alt="">Slack · #team</p>
+    <div class="m__msg"><span class="face face--p">P</span><p><b>Priya</b>The new onboarding is performing really well. Great work!</p></div></div>
+  <div class="m" data-t="outc" data-f="0.33" data-d="Apr 28" data-title="Grew sign-ups by 23%" data-ev="Analytics report">
+    <p class="m__app"><svg><use href="#i-chart"/></svg>Analytics · Last 30 days</p>
+    <p class="m__sub">Sign-ups</p><p class="m__big">4,812 <em>↑ 23%</em></p></div>
+  <div class="m" data-t="done" data-f="0.55" data-d="Jul 18" data-title="Shipped the website launch" data-ev="Project link">
+    <p class="m__app"><img src="assets/Linear.png" width="16" height="16" alt="">Linear · Web team</p>
+    <p class="m__proj">Website launch</p><p class="m__sub m__ok"><svg><use href="#i-check"/></svg>All 12 tasks complete</p></div>
+  <div class="m" data-t="feed" data-f="0.8" data-d="Oct 21" data-title="Customers found the new flow easier" data-ev="Survey reply">
+    <p class="m__app"><svg style="color:var(--t-feed)"><use href="#i-chat"/></svg>User feedback</p>
+    <div class="m__msg"><span class="face face--e">E</span><p><b>Elif</b>This is so much easier to use now.</p></div></div>
+</template>
+
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="logo" href="#top"><img src="assets/chronicle-icon.png" width="28" height="28" alt="">Chronicle</a>
+    <nav class="nav__right" aria-label="Main">
+
+      <a class="nav__link" href="#how">How it works</a>
+      <a class="nav__link" href="#privacy">Privacy</a>
+      <!-- SIGN_IN_URL -->
+      <a class="btn btn--sm btn--light" href="#signin">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero: a year of work, saved as it happens -->
+<section class="hero" id="top">
+    <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1><span class="ln">A brag file that</span> <span class="ln berry serif">writes itself.</span></h1>
+      <p class="lead">Highlight good work anywhere on your Mac.<br class="br"> Chronicle saves it to your brag&nbsp;file.</p>
+      <!-- DOWNLOAD_URL: replace href with the .dmg link -->
+      <a class="btn btn--lg" href="#download" data-download><img class="apple" src="assets/apple.svg" alt="" width="15" height="18">Download the macOS app</a>
+      <p class="req">For Apple silicon Macs on macOS&nbsp;13 or later</p>
+    </div>
+
+    <div class="yr" id="yr" aria-label="A year of work from January to December. When something good happens at work, Chronicle saves it to your brag file. Drag along the year to move through it.">
+      <div class="yr__pop" id="yrPop"></div>
+      <div class="yr__track" id="yrTrack">
+        <div class="yr__line"><i class="yr__fill" id="yrFill"></i></div>
+        <div class="yr__marks" id="yrMarks"></div>
+        <i class="yr__head" id="yrHead"></i>
+        <div class="yr__months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+      </div>
+      <div class="file win">
+        <div class="file__head"><p class="file__t"><img src="assets/chronicle-icon.png" width="20" height="20" alt="">Your brag file</p><p class="file__n"><b id="yrCount">0</b> saved this year</p></div>
+        <div class="file__list" id="yrList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · The cost: the four moments you get asked about your year -->
+<section class="ask" id="ask" aria-labelledby="ask-h">
+  <div class="wrap">
+    <div class="ask__head">
+      <h2 id="ask-h"><span class="ln">A whole year of work.</span> <span class="ln serif berry">How much can you remember?</span></h2>
+      <div class="ask__tabs" id="askTabs" role="tablist" aria-label="Moments you get asked"></div>
+    </div>
+    <div class="ask__win" aria-hidden="true">
+      <div class="ask__bar"><span class="lights"><i></i><i></i><i></i></span><b id="askTitle">Video call · Final interview</b><span class="rec" id="askRec"><i></i><span>00:24:13</span></span></div>
+      <div class="ask__room" id="askRoom">
+        <div class="ask__scene" data-k="ask">
+          <div class="call">
+            <div class="tile" id="aThem"><i class="face face--h">H</i><span class="tile__n"><em class="vu"><i></i><i></i><i></i></em>Hannah · Hiring manager</span></div>
+            <div class="tile" id="aYou"><i class="face face--y">Y</i><span class="tile__n"><em class="vu"><i></i><i></i><i></i></em>You</span></div>
+          </div>
+          <p class="subs"><small id="aWho">Hannah</small><span id="aSub"></span></p>
+        </div>
+        <div class="ask__scene" data-k="review">
+          <div class="form"><div class="form__side"><p>Goals</p><p class="on">Self review</p><p>Peer feedback</p><p>Summary</p></div>
+            <div class="form__main"><p class="form__h">2026 annual review</p><span class="due">Due Friday</span><p class="form__l">What have you accomplished this year?</p>
+              <div class="area"><span id="rArea"></span><span class="caret"></span><small id="rChars">0 / 2,000</small></div></div></div>
+        </div>
+        <div class="ask__scene" data-k="cv">
+          <div class="doc"><div class="page"><p class="page__n">Your Name</p><p class="page__r">Product Designer</p><p class="page__h">Experience</p>
+            <p><b>Senior Product Designer</b> · 2024 – present</p>
+            <ul><li>Led the onboarding redesign across web and mobile</li><li>Improved sign-up conversion by <span class="blank"><span id="cNum"></span><span class="caret"></span></span>%</li><li>Ran the quarterly design review</li></ul></div></div>
+        </div>
+        <div class="ask__scene" data-k="pf">
+          <div class="pf"><p class="pf__k">Case study</p><p class="pf__h">Onboarding redesign</p>
+            <div class="pf__img"><div><svg><use href="#i-img"/></svg>Image not available</div></div>
+            <p class="pf__s">Results</p><span class="pf__link" id="pLink"><b>+</b>Add screenshots or data</span>
+            <div class="picker" id="pPick"><div class="picker__bar"><svg><use href="#i-search"/></svg><span id="pQ"></span><span class="caret"></span></div>
+              <ul class="picker__list" id="pList"><li>Screenshot 2026-11-02 at 09.14.png</li><li>IMG_4021.HEIC</li><li>Untitled (copy 3).fig</li><li>notes final FINAL.txt</li></ul>
+              <p class="picker__none" id="pNone">No results for “onboarding results”</p></div>
+            <svg class="cursor" id="pCur"><use href="#i-cursor"/></svg></div>
+        </div>
+        <div class="thought" id="askThought"><p></p></div>
+        <div class="toast" id="askToast"><span class="toast__i" id="tIcon"></span><p><b id="tTitle"></b><span id="tBody"></span></p></div>
+      </div>
+    </div>
+    <p class="vh" id="askCap" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 3 · How it works: the same Friday, without and with Chronicle -->
+<section class="fr" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="fr__head">
+      <div>
+        <h2 id="how-h">A brag file <span class="serif berry">without stress.</span></h2>
+        <p class="fr__sub">No document to maintain. No STAR templates to fill out. <br>Just highlight, Chronicle does the rest.</p>
+      </div>
+      <p class="fr__hint">Drag to compare</p>
+      <div class="fr__seg" role="group" aria-label="Compare"><button type="button" data-x="100" class="on">Without Chronicle</button><button type="button" data-x="0">With Chronicle</button></div>
+    </div>
+    <div class="fr__cmp" id="frCmp" tabindex="0" role="slider" aria-label="Compare a Friday without and with Chronicle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <div class="fr__side fr__side--a" aria-hidden="true">
+        <p class="fr__lbl">Without Chronicle</p>
+        <div class="fr__star">
+          <p class="fr__star-h">Self review<span>Due Friday</span></p>
+          <p class="fr__q">Describe a result you achieved this year using STAR.</p>
+          <div class="fr__f"><b>S</b><span class="fr__in">Situation<span class="caret"></span></span></div>
+          <div class="fr__f"><b>T</b><span class="fr__in">Task</span></div>
+          <div class="fr__f"><b>A</b><span class="fr__in">Action</span></div>
+          <div class="fr__f"><b>R</b><span class="fr__in">Result</span></div>
+          <p class="fr__star-f">0 of 4 answered</p>
+        </div>
+        <div class="fr__pings" id="frPings"></div>
+      </div>
+      <div class="fr__side fr__side--b">
+        <p class="fr__lbl">With Chronicle</p>
+        <div class="fr__file">
+          <p class="fr__file-h"><img src="assets/chronicle-icon.png" width="20" height="20" alt="">Your brag file<span><b>4</b> saved this week</span></p>
+          <div class="fr__e"><span class="chip" data-t="outc">Outcome</span><p class="fr__e-t">Pricing page lifted trial sign-ups by 18%</p><p class="fr__e-ev"><svg><use href="#i-clip"/></svg>Slack message · Mon</p></div>
+          <div class="fr__e"><span class="chip" data-t="recog">Recognition</span><p class="fr__e-t">Client renewed after the campaign beat every target</p><p class="fr__e-ev"><svg><use href="#i-clip"/></svg>Email · Tue</p></div>
+          <div class="fr__e"><span class="chip" data-t="done">Completed work</span><p class="fr__e-t">Shipped the billing migration with no incidents</p><p class="fr__e-ev"><svg><use href="#i-clip"/></svg>Linear issue · Wed</p></div>
+          <div class="fr__e"><span class="chip" data-t="feed">Feedback</span><p class="fr__e-t">Team said the research write-up saved them a week</p><p class="fr__e-ev"><svg><use href="#i-clip"/></svg>Slack message · Thu</p></div>
+        </div>
+      </div>
+      <div class="fr__knob" aria-hidden="true"><span>⇆</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Save what good work looks like for you: pick a kind, see it saved -->
+<section class="sv" id="save" aria-labelledby="save-h">
+  <div class="wrap"><div class="sv-grid">
+    <div><h2 class="sv-h2" id="save-h">Save what good work <span class="serif berry">looks like for you.</span></h2>
+      <div class="sv-list" id="svList">
+        <button type="button" style="--c:var(--t-done)"><b>Completed work</b><small>The project you shipped.</small><i></i></button>
+        <button type="button" style="--c:var(--t-outc)"><b>Outcome</b><small>The numbers you improved.</small><i></i></button>
+        <button type="button" style="--c:var(--t-recog)"><b>Recognition</b><small>The praise from a happy client.</small><i></i></button>
+        <button type="button" style="--c:var(--t-feed)"><b>Feedback</b><small>The feedback that made your day.</small><i></i></button>
+      </div></div>
+    <div class="sv-rc sv-panel" aria-hidden="true">
+      <div class="sv-in sv-stage" id="svStage">
+        <div class="sv-mo"><div class="sv-hd"><p class="sv-app"><img src="assets/Linear.png" width="16" height="16" alt="">Linear · Web team</p><span class="sv-pill" data-st>In progress</span></div>
+          <p class="sv-title">Website launch</p><p class="sv-meta">Target date Jul 20 · 12 issues</p>
+          <div class="sv-prog"><span class="sv-bar"><i id="svBar"></i></span><span id="svCount">8 of 12</span></div>
+          <div class="sv-mo__tasks"><p><span class="sv-tick pre"><svg><use href="#sv-ck"/></svg></span>Homepage copy<span>Maya</span></p><p><span class="sv-tick pre"><svg><use href="#sv-ck"/></svg></span>Migrate product pages<span>You</span></p><p><span class="sv-tick"><svg><use href="#sv-ck"/></svg></span>Accessibility pass<span>You</span></p><p><span class="sv-tick"><svg><use href="#sv-ck"/></svg></span>Redirects for old URLs<span>Jon</span></p><p><span class="sv-tick"><svg><use href="#sv-ck"/></svg></span>Analytics events<span>You</span></p><p><span class="sv-tick"><svg><use href="#sv-ck"/></svg></span>Launch checklist<span>You</span></p></div></div>
+        <div class="sv-mo"><div class="sv-hd"><p class="sv-app"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-outc)" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Article performance</p><span class="sv-pill">Last 30 days</span></div>
+          <div class="sv-mo__num"><b data-n="84">0</b></div><p class="sv-meta">4,812 reads, up from 2,615 the month before</p>
+          <svg class="sv-spark" viewBox="0 0 200 56" preserveAspectRatio="none"><path pathLength="1" d="M2 50 C30 48 40 44 60 42 S90 38 110 30 S150 18 198 6"/></svg>
+          <p class="sv-axis"><span>Mar 29</span><span>Apr 8</span><span>Apr 18</span><span>Apr 28</span></p></div>
+        <div class="sv-mo"><div class="sv-hd"><p class="sv-app"><img src="assets/Mail.png" width="16" height="16" alt="">Inbox</p><span class="sv-pill">Brightside Studio</span></div>
+          <p class="sv-title">Re: Final delivery</p>
+          <div class="sv-from"><span class="face face--h">H</span><span><b>Hannah Osei</b>to you, Sam</span><em>Feb 14, 9:12 AM</em></div>
+          <div class="sv-body"><p>Hi both,</p><p>Files received and the team has been through everything. <span class="sv-hl">We’re really happy with the final delivery.</span></p><p>Thank you for turning it around so fast, especially with the late change to the brief. We’d love to work with you again on the spring campaign.</p><p class="sv-sig">Hannah<br><small>Creative Director, Brightside Studio</small></p>
+            <span class="sv-att">📎 Final delivery.zip <small>48 MB</small></span></div></div>
+        <div class="sv-mo"><div class="sv-hd"><p class="sv-app"><img src="assets/Slack.png" width="16" height="16" alt=""># user-feedback</p><span class="sv-pill">Thread</span></div>
+          <div class="sv-thread">
+            <div class="sv-msg"><span class="face face--e">E</span><p><b>Elif<small>10:02 AM</small></b>Ran five sessions on the new checkout this morning. One quote from a customer who’s used us for years:</p></div>
+            <div class="sv-msg"><span class="face face--e">E</span><p><b>Elif<small>10:03 AM</small></b><span class="sv-hl">“This is so much easier to use now.”</span><span class="sv-react"><span>🎉 12</span><span>🙌 8</span></span></p></div>
+            <div class="sv-msg"><span class="face face--m">M</span><p><b>Maya<small>10:11 AM</small></b>That’s the one we were hoping for. Great work on the redesign!</p></div>
+          </div></div>
+      </div>
+      <div class="sv-ent" id="svEnt"><p id="svT"></p><small id="svE"></small><span class="sv-saved"><img src="assets/chronicle-icon.png" width="16" height="16" alt="">Saved to Chronicle</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5 · Privacy: three facts, each with a small picture -->
+<section class="pv" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <h2 id="privacy-h">Your work stays <span class="serif berry">yours.</span></h2>
+    <div class="pv__grid" id="pvGrid">
+      <figure class="pv__f">
+        <div class="pv__art pv__art--hl" aria-hidden="true"><div class="pv__vis">
+          <i>Can we move the 1:1 to Thursday?</i>
+          <i>Lunch order is in. Back in 10.</i>
+          <p><span>Trial sign-ups are up 18%.</span></p>
+          <i>Invoice for March attached.</i></div>
+          <span class="pv__tag"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg>Only this is saved</span>
+        </div>
+        <figcaption>Chronicle only reads what you highlight.</figcaption>
+      </figure>
+      <figure class="pv__f">
+        <div class="pv__art pv__art--mac" aria-hidden="true"><div class="pv__vis">
+          <svg class="pv__mac" viewBox="0 0 200 130"><rect x="30" y="8" width="140" height="92" rx="8"/><path d="M14 112h172l-10 10H24z"/></svg>
+          <span class="pv__drop"><img src="assets/chronicle-icon.png" width="22" height="22" alt=""></span></div>
+          <span class="pv__ok"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg>Saved on this Mac</span>
+        </div>
+        <figcaption>Every save is stored on your Mac first.</figcaption>
+      </figure>
+      <figure class="pv__f">
+        <div class="pv__art pv__art--lock" aria-hidden="true"><div class="pv__vis">
+          <svg class="pv__lock" viewBox="0 0 80 96"><path class="pv__shackle" d="M20 44V28a20 20 0 0 1 40 0v16"/><rect x="8" y="44" width="64" height="48" rx="12"/><circle cx="40" cy="66" r="5"/><path d="M40 70v8"/></svg></div>
+          <span class="pv__you"><i class="face face--y">Y</i>Only you</span>
+        </div>
+        <figcaption>Only your account can read your saves.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Close: the whole year, collecting -->
+<!-- 6 · Founder's note: pinned while you scroll, written out by hand as you go -->
+<section class="nt" id="why" aria-labelledby="why-h">
+  <div class="nt__stick">
+    <div class="wrap">
+      <h2 class="nt__h" id="why-h">Why I built Chronicle</h2>
+      <div class="nt__p" id="ntP">
+        <span class="nt__pen" aria-hidden="true"><svg viewBox="40 56 123 144"><defs><linearGradient id="ntHand" x1="39.899" y1="91.1001" x2="152.344" y2="153.47" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".4" stop-color="#FFF4F0"/><stop offset=".65" stop-color="#FFB7C6"/><stop offset=".86" stop-color="#F653AF"/><stop offset="1" stop-color="#E915A5"/></linearGradient></defs><path d="M75.3822 67.764C72.3822 59.764 64.3822 56.764 56.3822 60.764C49.3822 64.764 48.3822 71.764 51.3822 81.764L68.3822 134.764C59.3822 130.764 53.3822 131.764 48.3822 136.764C41.3822 141.764 41.3822 149.764 47.3822 155.764L80.3822 179.764C93.3822 189.764 105.382 197.764 119.382 196.764C139.382 195.764 153.382 184.764 158.382 167.764C161.382 157.764 161.382 149.764 158.382 139.764L149.382 111.764C147.382 104.764 142.382 100.764 136.382 102.764C130.382 104.764 129.382 108.764 130.382 116.764L127.382 107.764C125.382 99.764 119.382 95.764 113.382 97.764C106.382 98.764 104.382 104.764 106.382 111.764L103.382 103.764C101.382 95.764 95.3822 91.764 89.3822 93.764C82.3822 95.764 81.3822 101.764 84.3822 109.764L75.3822 67.764Z" fill="url(#ntHand)" stroke="#17131A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p>Your career is so much more than what’s on your CV <span class="nt__i nt__cv" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p>There’s work you’re incredibly proud of <span class="nt__i nt__pf" aria-hidden="true"><i></i></span> — that never made it onto your portfolio.</p>
+        <p>Feedback from colleagues <span class="nt__i chip" data-t="feed" aria-hidden="true">Feedback</span> that genuinely made you smile <span class="nt__i nt__re" aria-hidden="true">😊</span></p>
+        <p>Little wins <span class="nt__i chip" data-t="outc" aria-hidden="true">Outcome</span> <span class="nt__i nt__re" aria-hidden="true">🎉 12</span> that meant so much to you at the time.</p>
+        <p>I wanted a place where you could remember all of that.</p>
+        <p>So I built <img class="nt__i nt__app" src="assets/chronicle-icon.png" width="40" height="40" alt=""> Chronicle — <span class="nw"><span class="nt__end">for you and me.</span> <span class="nt__i nt__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 8 2.6 4 6.6 4c2.3 0 3.9 1.3 5.4 3.2C13.5 5.3 15.1 4 17.4 4c4 0 5.7 4 4.2 7.3-2.1 4.6-9.6 9.2-9.6 9.2Z"/></svg></span></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="get">
+  <div class="wrap end__copy">
+    <div class="end__mark" id="endMark" data-dots="32bae6d6de 37cafbf2f7 26daffffff 31eaffffff 21faffffff 26gaffffff 32haffffff 22iaffffff 28jaffffff 19kaffffff 25laffffff 32maffffff 24naffffff 30oaffffff 22paffffff 29qafffeff 37rafbf1f7 29sae6d6de 35abe8d1db 25bbffffff 29cbffedf6 33dbffecf4 24ebffedf5 28fbfff0f6 18gbfcf4f6 24hbfff4f7 29ibffeef6 20jbffeef5 26kbffeef5 17lbffeef5 24mbffedf5 30nbffedf5 22obffecf4 29pbffebf4 22qbffeaf3 29rbffecf4 36sbffffff 29tbe8d1db 28acfeebf6 32bcffebf5 22ccfde9f2 26dcfeebf5 30ecfcebf3 20fcf4d2e4 25gcf1afd6 16hcf1c0dc 21icfbeaf2 26jcffeef6 18kcfeeef5 24lcfeedf5 16mcfeedf5 22ncfeecf4 29ocfeebf4 22pcfeeaf4 29qcfee9f3 22rcfde7f1 29scffe9f4 37tcfeeaf6 35adfff6ff 25bdfde6f1 29cdfee8f3 18ddfeecf5 23edfadbec 27fdf7aad7 17gdf2add6 70hdea77bd 13idf2b8da 18jdfff6f9 24kdfeebf4 16ldfeecf5 22mdfeebf4 15ndfeeaf4 21odfee9f3 29pdfee8f3 21qdfee7f2 29rdfee6f2 22sdfde4ef 29tdfff4ff 28aefff4fe 32befde4f0 22cefee6f2 26defee8f3 16eefee8f3 20fef6c7e2 24gef9add9 66hef78ecd 20ieef8fc9 11jefbebf2 16keffecf5 22lefeebf4 15mefeeaf4 21nefee9f3 14oefee8f3 21pefee6f2 29qefee5f1 22refee3f0 29sefde1ef 22tefff1ff 21affff1ff 25bffde2ef 29cffee4f1 18dffee5f2 23effdeaf3 12fffccde8 17gfd6aec6 21hfc9aebe 12ifefa3d2 17jffce4f2 8kffeedf5 15lffeeaf4 21mffee9f3 14nffee7f2 21offee6f2 14pffee4f1 21qffee3f0 29rffee1ef 22sffddfed 30tfffeeff 29agffefff 18bgfce0ee 22cgfde2f0 26dgfde3f0 16egffebf7 20fge5d1db 9ggd5d4d5 14hge9e9e7 18igd1c8cc 9jgfff2fb 15kgfce9f2 7lgfde8f2 14mgfde7f2 21ngfee5f2 14ogfee4f1 21pgfde2f0 15qgfee0ef 22rgfedfee 30sgfcdcec 24tgffebfd 23ahffecfe 26bhfcdeed 16chfde0ef 20dhfde1ef 23ehffe9f6 13fhe7cedc 17ghdfdadc 6hhffffff 11ihcdbcc4 16jhffeaf7 7khffeef8 13lhffeef9 6mhffe8f4 14nhfee4f1 21ohfee2f0 15phfde0ef 22qhfddeee 16rhfddced 24shfcd9eb 32thffe7fb 31aiffe9fc 20bifcdbec 24cifddeee 13difee0ef 17eiffe4f1 20fifadeed 10gicdc0c6 13hiffffff 3iic8bbbf 8jibca4b1 13kie0c5d4 6lidcbfcf 13mif1d3e3 7nifce1ef 15oifee0ef 22pifdddee 16qifddbec 24rifdd9eb 17sifcd6e9 25tiffe4fa 25ajffe5fa 29bjfcd7ea 18cjfddaec 21djfddced 11ejfcdeed 14fjffe5f4 18gjd0bbc6 7hjf9f4f2 11ijd6cecd 0jje3d9d6 6kjb6a1a7 13ljd0a4ae 7mjbb93a1 15njb97f9b 8ojd8abc2 16pjffdff0 24qjfcd6e9 18rjfdd5e9 26sjfbd2e7 19tjffe0f7 19akffdff7 23bkfbd2e7 26ckfdd5e9 16dkfdd8eb 19ekfcd9eb 8fkffe3f3 12gkeaccdc 16hke2d8d8 5ikfdfaf5 9jkffebea 0kkf4d0d4 8lkffcbd5 16mkda98a9 81nkea72a9 88okcc6fa0 11pkf3d2e3 18qkfed3e9 26rkfcd0e6 20skfbcde4 28tkffdaf5 28alffd9f4 17blfbcde5 21clfcd0e7 25dlfcd2e8 14elfdd6ea 17flfbd3e8 7gld1a8c0 11hlbdacb3 15ilfffbf6 5jlfee0e2 11klffcfd7 3llfeb9c8 11mlff9bc1 91nlff74bc 83old7499b 20plddb1c9 13qlffd3eb 21rlfac9e3 29slfac7e1 22tlffd5f2 23amffd3f1 26bmfac7e2 16cmfbcae4 20dmfbcde5 23emfccfe8 13fmceaebf 17gmd8cecf 6hme2d9d8 11imfeebea 16jmffd6db 7kmfec3ce 13lmfea9c2 80mmf982b9 87nmf960b4 94ome62ca0 15pmc97dac 22qmffd2e9 16rmf9c2df 24smf9c2df 32tmffcfef 32anffcced 21bnf9c1de 25cnfbc4e0 15dnfbc7e2 18enfbc6e3 22fnc8afbb 12gnfffef6 17hnfffcf9 7infedde0 12jnffccd4 18knffb7c7 10lnfc94be 90mnf86db5 83nnf44bae 90oneb19a4 96pnc5559e 17qnfacbe1 25rnfabcdd 18snf9bbdc 26tnffcaed 27aoffc5ea 31bof8b9db 20cof9bddd 24dofabfdd 14eofcc4e2 18foeeb9d6 22goc6aab7 13hoe8d8d6 17ioffdbe1 8jofec1cc 14kofda4c1 94lofa7eb9 86mof659b0 93nof037ab 85ooe70ca1 92poc55ca0 27qofbc5e0 20rof9b5d9 28sof8b7d9 21toffc5ea 22apfebfe7 26bpf7b2d7 30cpf8b5d9 20dpf9b8da 24epf9b9db 14fpfdbfe0 18gpf7b9dc 23hpcd9fb6 14ipd7acb5 19jpffb6c8 83kpff92c0 90lpf86bb5 96mpf348ad 88npf622ae 95opd20993 16ppd28cb4 23qpffbbde 30rpf7b1d6 24spf7b2d7 31tpfebfe7 32aqffbae4 22bqf6add4 26cqf8aed5 30dqf8b0d6 20eqf8b2d7 24fqf7b3d7 15gqf9b6d9 20hqffbadf 25iqdba1c0 16jqc987a2 93kqe970ac 85lqf54dad 92mqec26a5 99nqd30c94 91oqc15c9c 26pqf6b4d6 18qqf8acd5 26rqf8aed5 33sqf6add4 26tqffb9e4 28arfaabd5 32brf9aad4 22crf6a8d1 26drf7a9d2 30erf7a9d3 20frf7abd4 25grf7acd4 16hrf6acd3 21irfeb2db 26jreda8cf 18krcf86ae 95lrca65a0 88mrc85ca0 22nrd183b1 29orf5b0d4 22prf9a9d4 29qrf7a9d2 22rrf6a8d1 29srf9aad4 37trfaabd5 38asef9dc9 28bsffb5e6 32csf6a4d0 22dsf5a3cf 26esf5a3d0 31fsf5a3d0 21gsf5a3d0 26hsf5a4d0 17isf4a3cf 23jsf8a5d2 29ksfbaad6 20lsf6abd3 26msf8add4 18nsfcabd6 25osf6a2d0 32psf5a3cf 25qsf5a3cf 32rsf6a4d0 25ssffb5e6 32tsef9dc9 38btf29dca 28ctf9a2d2 32dtffa9db 22etffaadc 27ftffaadc 32gtffaadc 23htffaadc 28itffaadc 19jtffa9dc 25ktffa8db 31ltffa8db 23mtffa8db 29ntffa8db 21otffaadc 28ptffaadc 35qtffa9db 28rtf9a2d2 35stf29dca"><img src="assets/chronicle-icon.png" width="64" height="64" alt=""><span class="end__dots" aria-hidden="true"></span></div>
+    <h2>Start your brag file <span class="serif berry">today.</span></h2>
+    <p class="sub">You’re doing work worth remembering right now.</p>
+    <!-- FORM_ENDPOINT: set in app.js before going live -->
+    <form class="join" data-join novalidate>
+      <label class="sr" for="email">Email</label>
+      <input id="email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn" type="submit">Request access</button>
+      <p class="join__msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="year" id="year" aria-label="A year from January to December. Pins rise as accomplishments are saved; the larger pins open to show the entry.">
+    <div class="year__count"><p id="yCount">0</p><p>saved this year</p></div>
+    <div class="year__pins" id="yPins"><i class="year__head" id="yHead"></i></div>
+    <div class="year__axis"></div>
+    <div class="year__months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+  </div>
+
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a class="logo" href="#top"><img src="assets/chronicle-icon.png" width="26" height="26" alt="">Chronicle</a>
+      <p>A brag file that writes itself.</p>
+    </div>
+    <nav class="foot__col" aria-label="Product">
+      <p>Product</p>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download" data-download>Download for Mac</a>
+    </nav>
+    <nav class="foot__col" aria-label="Account">
+      <p>Account</p>
+      <a href="#signin">Sign in</a>
+      <a href="#get">Request access</a>
+    </nav>
+    <!-- SOCIAL: replace each href with your own profile -->
+    <nav class="foot__col" aria-label="Social">
+      <p>Follow</p>
+      <a href="#linkedin">LinkedIn</a>
+      <a href="#x">X</a>
+      <a href="#instagram">Instagram</a>
+    </nav>
+  </div>
+  <div class="foot__base"><div class="wrap"><p>© 2026 Chronicle</p><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
