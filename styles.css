@@ -1049,3 +1049,6 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   .pv__f, .pv__f + .pv__f { padding: 28px 20px 26px; border-top: 0; }
   .pv__art { grid-template-rows: 130px 28px; gap: 16px; } .pv__vis { height: 130px; }
 }
+/* note: "investment" icon — four rising bars with a growth arrow over them */
+.nt__pf svg { width: 24px; height: 24px; stroke-width: 1.9; }
+.nt__pf svg .b { fill: rgb(255 255 255 / .55); stroke: none; }
