@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works · concept C</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Press Shift twice, highlight good work in any app, and Chronicle sorts it onto your timeline.">
+<meta property="og:title" content="How Chronicle works">
+<meta property="og:description" content="Press Shift twice, highlight good work in any app, and Chronicle sorts it onto your timeline.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" href="assets/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="how-kit.css">
+<style>
+.hw { padding: 150px 0 0; }
+.hw-h { font-size: clamp(48px, 6vw, 88px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
+.hw-lead { margin-top: 20px; max-width: 34em; font-size: 19px; line-height: 1.55; color: var(--ink2); }
+.hw-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line2); font: 600 14px "Onest", sans-serif; color: var(--ink2); }
+.hw-step h2, .hw-step h3 { margin-top: 18px; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; }
+.hw-step p { margin-top: 12px; max-width: 26em; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.hw-cta { padding: 160px 0 120px; display: grid; justify-items: center; gap: 40px; text-align: center; }
+.hw-cta h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 600; }
+@media (max-width: 760px) { .hw { padding-top: 112px; } .hw-h { font-size: 48px; } .hw-lead { font-size: 17px; } .hw-cta { padding: 96px 0 80px; } .hw-cta h2 { font-size: 40px; } }
+.cx-tag { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 60; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 7px; border-radius: 999px; background: #1b1b1b; box-shadow: 0 0 0 1px #333, 0 12px 30px -10px #000; font-size: 13px; color: var(--ink2); white-space: nowrap; } @media (max-width: 760px) { .cx-tag { max-width: calc(100vw - 24px); white-space: normal; height: auto; padding: 7px 14px 7px 7px; font-size: 12px; line-height: 1.35; } } .cx-tag b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #0a0a0a; }
+.c-head { text-align: center; display: grid; justify-items: center; } .c-head .hw-lead { margin-inline: auto; }
+.c-wrap { margin-top: 64px; max-width: 1040px; }
+.c-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.c-tab { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; padding: 14px 14px 18px; border: 0; border-radius: 16px; background: none; color: var(--muted); text-align: left; font: 500 15px "Inter", sans-serif; cursor: pointer; position: relative; transition: background .2s, color .2s; }
+.c-tab:hover { background: rgb(255 255 255 / .03); }
+.c-tab b { font-weight: 500; line-height: 1.3; }
+.c-tab i { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 3px; background: #242424; overflow: hidden; }
+.c-tab u { display: block; height: 100%; width: 0; background: var(--berry); }
+.c-tab[aria-selected="true"] { background: rgb(255 255 255 / .05); color: var(--ink); }
+.c-tab[aria-selected="true"] .hw-n { background: var(--berry); color: #0a0a0a; box-shadow: none; }
+.c-tab[aria-selected="true"] u { animation: prog var(--dur, 6s) linear forwards; }
+.c-tab.done u { width: 100%; }
+@keyframes prog { to { width: 100%; } }
+.c-stage { margin-top: 24px; display: grid; } .c-sc { grid-area: 1 / 1; opacity: 0; scale: .985; transition: opacity .4s, scale .6s var(--ease); } .c-sc.is-on { opacity: 1; scale: 1; }
+.c-stage .hs { aspect-ratio: 16 / 9; }
+.c-caps { margin-top: 28px; display: grid; text-align: center; } .c-cap { grid-area: 1 / 1; font-size: 18px; line-height: 1.55; color: var(--ink2); opacity: 0; transition: opacity .35s; } .c-cap.is-on { opacity: 1; }
+@media (max-width: 760px) { .c-tabs { grid-template-columns: 1fr 1fr; } .c-tab { font-size: 14px; padding: 12px 12px 16px; } .c-stage .hs { aspect-ratio: 4 / 3.4; } .c-cap { font-size: 16px; } }
+</style>
+</head>
+<body class="bp-body">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M15.5 7.5 9 14a2 2 0 0 0 2.8 2.8l7-7a4 4 0 0 0-5.6-5.6l-7 7a6 6 0 0 0 8.5 8.5l5.3-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="logo" href="./"><img src="assets/chronicle-icon.png" width="28" height="28" alt="">Chronicle</a>
+    <nav class="nav__right" aria-label="Main">
+      <a class="nav__link" href="./#how">How it works</a>
+      <a class="nav__link" href="privacy">Privacy</a>
+      <a class="btn btn--sm btn--light" href="signin">Sign in</a>
+      <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a href="./#how">How it works</a>
+    <a href="privacy">Privacy</a>
+  </div>
+</header>
+<main id="main" class="hw">
+<p class="cx-tag"><b>C</b>Stage: one big screen, four steps that play like a video</p><div class="wrap c-head"><h1 class="hw-h">How Chronicle <span class="serif berry">works.</span></h1><p class="hw-lead">Save good work the moment it happens, without leaving what you’re doing.</p></div>
+  <div class="wrap c-wrap">
+    <div class="c-tabs" role="tablist" aria-label="Steps"><button type="button" class="c-tab" data-i="0" role="tab" aria-selected="true"><span class="hw-n">1</span><b>Press Shift twice.</b><i><u></u></i></button><button type="button" class="c-tab" data-i="1" role="tab" aria-selected="false"><span class="hw-n">2</span><b>Highlight the good work.</b><i><u></u></i></button><button type="button" class="c-tab" data-i="2" role="tab" aria-selected="false"><span class="hw-n">3</span><b>Chronicle sorts it.</b><i><u></u></i></button><button type="button" class="c-tab" data-i="3" role="tab" aria-selected="false"><span class="hw-n">4</span><b>Watch your year build.</b><i><u></u></i></button></div>
+    <div class="c-stage"><div class="c-sc is-on" data-scene="keys"></div><div class="c-sc" data-scene="highlight"></div><div class="c-sc" data-scene="sort"></div><div class="c-sc" data-scene="timeline"></div></div>
+    <div class="c-caps" aria-live="polite"><p class="c-cap is-on">Chronicle opens over whatever app you’re in.</p><p class="c-cap">A Slack message, an email, a Linear issue. Anything that shows you did well.</p><p class="c-cap">AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p><p class="c-cap">Every save lands on your timeline, ready for your next review, interview or CV.</p></div>
+  </div>
+<div class="wrap"><section class="hw-cta"><h2>Start your brag file <span class="serif berry">today.</span></h2><a class="btn btn--lg" href="beta">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></section></div>
+</main>
+<footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle</p><a href="./"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
+<script src="beta.js"></script>
+<script src="how-kit.js"></script>
+<script>(() => { const tabs = [...document.querySelectorAll('.c-tab')], sc = [...document.querySelectorAll('.c-sc')], caps = [...document.querySelectorAll('.c-cap')]; const DUR = 6000; let cur = 0, t, held = false;
+  const go = (i, auto) => { cur = i; tabs.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.classList.toggle('done', j < i); const u = b.querySelector('u'); u.style.animation = 'none'; void u.offsetWidth; u.style.animation = ''; });
+    sc.forEach((s, j) => s.classList.toggle('is-on', j === i)); caps.forEach((c, j) => c.classList.toggle('is-on', j === i)); HowKit.play(sc[i]); clearTimeout(t); if (!held) t = setTimeout(() => go((cur + 1) % 4, true), DUR); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  const stage = document.querySelector('.c-wrap'); let started = false;
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !started) { started = true; go(0); } }), { threshold: .3 }).observe(stage); })();</script>
+</body>
+</html>
