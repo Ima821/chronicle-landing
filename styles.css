@@ -1025,3 +1025,11 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .file .k__r .ev::after { content: " ·"; margin-left: -2px; }
 .file .k__r > span:first-child::after { content: none; }
 .m.is-saved .saving svg { display: none; }
+
+/* footer: brand left, two link columns right, LinkedIn beside back-to-top */
+.foot__grid { grid-template-columns: 1fr auto auto; gap: 96px; }
+.foot__end { display: flex; align-items: center; gap: 10px; }
+.foot__social { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink2); background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px var(--line2); transition: color .2s, background .2s, translate .2s var(--ease); }
+.foot__social:hover { color: var(--ink); background: rgb(255 255 255 / .09); translate: 0 -2px; }
+.foot__social svg { width: 17px; height: 17px; fill: currentColor; }
+@media (max-width: 760px) { .foot__grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; } .foot__brand { grid-column: 1 / -1; } }
