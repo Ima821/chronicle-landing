@@ -111,3 +111,10 @@
 @media (max-width: 600px) { .hs { aspect-ratio: 1 / 1.12; } }
 @container (max-width: 520px) { .hh__txt { -webkit-line-clamp: 7; } .hh__saved { bottom: 5%; } .hh__msg { margin-bottom: 40px; } }
 @container (max-width: 520px) { .hc__ai { font-size: 12.5px; } }
+/* phones: each screen only as tall as its content needs */
+@media (max-width: 600px) {
+  .hs[data-scene="keys"] { aspect-ratio: 4 / 3; }
+  .hs[data-scene="timeline"] { aspect-ratio: 4 / 3.2; }
+  .hs[data-scene="sort"] { aspect-ratio: 1 / 1.02; }
+  .hs[data-scene="highlight"] { aspect-ratio: 1 / 1.05; }
+}

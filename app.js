@@ -275,7 +275,11 @@
     if (mobile()) set(100);
     // the brag file shows as many whole entries as fit: no scrolling inside the card
     const list = $('#frList'); if (list) { const es = $$('.fr__e', list);
-      const fit = () => { es.forEach((e) => { e.hidden = false; }); for (let i = es.length - 1; i > 0 && list.scrollHeight > list.clientHeight + 1; i--) es[i].hidden = true; };
+      const star = $('.fr__star', cmp), fileEl = $('.fr__file', cmp);
+      const fit = () => { es.forEach((e) => { e.hidden = false; });
+        // phones: the card grows to fit its content; larger screens: whole entries that fit the fixed stage
+        if (mobile()) { cmp.style.height = Math.max(star.offsetHeight + 64, fileEl.offsetTop + fileEl.offsetHeight + 16) + 'px'; return; }
+        cmp.style.height = ''; for (let i = es.length - 1; i > 0 && list.scrollHeight > list.clientHeight + 1; i--) es[i].hidden = true; };
       addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(list); fit(); }
 
     // the nagging keeps arriving on the Without side

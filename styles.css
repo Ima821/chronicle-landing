@@ -1072,3 +1072,5 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   .sv-list button.on { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px var(--line2); }
   .sv-list button::after { top: auto; bottom: 0; height: 2px; background: var(--berry); }
 }
+@media (max-width: 760px) { .fr__file { bottom: auto; } .fr__list { overflow: visible; } }
+@media (max-width: 760px) { .fr__side--a { display: grid; align-items: center; } .fr__side--a > .fr__star { position: relative; inset: auto; left: auto; top: auto; width: auto; margin: 0; } }
