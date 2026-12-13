@@ -3,10 +3,10 @@ window.HowKit = (() => {
   const bar = (t) => `<div class="hs__bar"><i></i><i></i><i></i><span>${t}</span></div>`;
   const S = {
     keys: () => `${bar('Any app on your Mac')}<div class="hs__body"><div class="hk__keys"><div class="hk__key"><b>⇧</b>shift</div><div class="hk__key"><b>⇧</b>shift</div></div>
-      <p class="hk__pill"><img src="assets/chronicle-icon.png" alt=""><span><b>Chronicle</b><span class="hk__long"> · highlight what you want to save</span></span></p></div>`,
+      <div class="hx hx--pill"><div><p class="hk__pill"><img src="assets/chronicle-icon.png" alt=""><span><b>Hey, I’m Chronicle.</b><small>I help you keep track of your work worth remembering.</small></span></p></div></div></div>`,
     highlight: () => `${bar('<img src="assets/Slack.png" alt="">Slack · #team')}<div class="hs__body"><div class="hh__msg"><span class="hh__face">P</span><div>
       <p class="hh__who"><b>Priya</b><span>10:42 AM</span></p><p class="hh__txt"><span class="hh__sel">The new onboarding is performing really well. Activation is up 18% since launch, and setup tickets have nearly halved. Testing every step with real customers made the difference. Great work!</span></p></div></div>
-      <span class="sv-saved hh__saved"><img src="assets/chronicle-icon.png" width="16" height="16" alt="">Saved to Chronicle</span></div>`,
+      <span class="hx hx--saved"><span><span class="sv-saved hh__saved"><img src="assets/chronicle-icon.png" width="16" height="16" alt="">Saved to Chronicle</span></span></span></div>`,
     sort: () => `${bar('<img src="assets/chronicle-icon.png" alt="">Chronicle')}<div class="hs__body"><div class="hc">
       <div class="hc__card"><div class="hc__slot"><span class="chip" data-t="recog">Recognition</span></div><p class="hc__q">“The new onboarding is performing really well. Activation is up 18% since launch, and setup tickets have nearly halved. Testing every step with real customers made the difference. Great work!”</p><small>Slack message from Priya · Today</small></div>
       <p class="hc__ai"><i></i>Chronicle’s AI is sorting what you saved</p>
