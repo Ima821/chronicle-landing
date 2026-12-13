@@ -1038,3 +1038,14 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .nt { height: 420svh; }
 .nt__p p { text-wrap: balance; }
 .nt__p { gap: 14px; }
+
+/* privacy section: three matching cards instead of divider lines */
+.pv__grid { gap: 16px; }
+.pv__f, .pv__f + .pv__f { padding: 36px 28px 32px; border: 0; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--line2); gap: 24px; align-content: start; }
+.pv__f figcaption { font-size: 17px; color: var(--ink); max-width: 16em; text-wrap: balance; }
+.pv__you { height: 28px; padding-left: 3px; }
+@media (max-width: 760px) {
+  .pv__grid { gap: 12px; }
+  .pv__f, .pv__f + .pv__f { padding: 28px 20px 26px; border-top: 0; }
+  .pv__art { grid-template-rows: 130px 28px; gap: 16px; } .pv__vis { height: 130px; }
+}
