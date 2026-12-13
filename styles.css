@@ -908,3 +908,11 @@ svg use { pointer-events: none; }
 .lg article a:hover { text-decoration-color: var(--berry); }
 @media (max-width: 760px) { .lg__col { text-align: left; } .lg .bp-h { font-size: 44px; } .lg__lead { font-size: 17px; } .lg h2 { margin-top: 40px; } }
 .form-note a, .foot__lnk, .bp-foot__lnk { white-space: nowrap; }
+
+/* How (desktop): each side's cards stay centred in the part you can see, so dragging the line
+   all the way shows that side whole instead of one half and an empty half */
+@media (min-width: 761px) {
+  .fr__cmp { container-type: inline-size; }
+  .fr__side--a > .fr__star, .fr__side--a > .fr__pings, .fr__side--b > .fr__file { translate: calc((var(--xn, 58) - 58) * .5cqw) 0; }
+  .fr__cmp.glide .fr__star, .fr__cmp.glide .fr__pings, .fr__cmp.glide .fr__file { transition: translate .7s var(--ease); }
+}

@@ -255,7 +255,7 @@
     const cmp = $('#frCmp'); if (!cmp) return;
     const pings = $('#frPings'), seg = $$('.fr__seg button');
     let dragging = false, swept = false, v = 58;
-    const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
+    const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.style.setProperty('--xn', v); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
     const at = (e) => { const r = cmp.getBoundingClientRect(); set(clamp(((e.clientX - r.left) / r.width) * 100, 3, 97)); };
     const mobile = () => innerWidth <= 760;
     let x0 = 0, v0 = 0, armed = false;
