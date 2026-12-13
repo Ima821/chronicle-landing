@@ -255,7 +255,7 @@
     const cmp = $('#frCmp'); if (!cmp) return;
     const pings = $('#frPings'), seg = $$('.fr__seg button');
     let dragging = false, swept = false, v = 58, touched = false, chain = 0;
-    const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.style.setProperty('--xn', v); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
+    const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.style.setProperty('--xn', v); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); if (cmp.__fit) cmp.__fit(); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
     const at = (e) => { const r = cmp.getBoundingClientRect(); set(clamp(((e.clientX - r.left) / r.width) * 100, 3, 97)); };
     const mobile = () => innerWidth <= 760;
     let x0 = 0, v0 = 0, armed = false;
@@ -278,9 +278,9 @@
       const star = $('.fr__star', cmp), fileEl = $('.fr__file', cmp);
       const fit = () => { es.forEach((e) => { e.hidden = false; });
         // phones: the card grows to fit its content; larger screens: whole entries that fit the fixed stage
-        if (mobile()) { cmp.style.height = Math.max(star.offsetHeight + 64, fileEl.offsetTop + fileEl.offsetHeight + 16) + 'px'; return; }
+        if (mobile()) { const xn = parseFloat(cmp.style.getPropertyValue('--xn')); cmp.style.height = (xn > 50 ? star.getBoundingClientRect().bottom - cmp.getBoundingClientRect().top + 16 : fileEl.offsetTop + fileEl.offsetHeight + 16) + 'px'; return; }
         cmp.style.height = ''; for (let i = es.length - 1; i > 0 && list.scrollHeight > list.clientHeight + 1; i--) es[i].hidden = true; };
-      addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(list); fit(); }
+      cmp.__fit = fit; addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(list); fit(); }
 
     // the nagging keeps arriving on the Without side
     const P = [

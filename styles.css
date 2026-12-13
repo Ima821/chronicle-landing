@@ -1074,3 +1074,9 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 }
 @media (max-width: 760px) { .fr__file { bottom: auto; } .fr__list { overflow: visible; } }
 @media (max-width: 760px) { .fr__side--a { display: grid; align-items: center; } .fr__side--a > .fr__star { position: relative; inset: auto; left: auto; top: auto; width: auto; margin: 0; } }
+/* phones: the compare card is exactly as tall as the side showing, and the top of each page sits 40px under the nav */
+@media (max-width: 760px) {
+  .fr__cmp { transition: height .5s var(--ease); }
+  .fr__side--a { align-items: start; } .fr__side--a > .fr__star { margin: 0; }
+  .hero { padding-top: 112px; }
+}
