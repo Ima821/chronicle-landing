@@ -955,3 +955,19 @@ svg use { pointer-events: none; }
 .lg h2 { margin-top: 44px; font-size: 20px; }
 .lg h2 + p { margin-top: 10px; }
 @media (max-width: 760px) { .lg__col { text-align: left; } .lg__head { text-align: center; padding-bottom: 36px; } .lg .lg__lead { margin-top: 36px; font-size: 17px; } .lg h2 { margin-top: 36px; font-size: 19px; } }
+
+/* join page: long email field, short "Join" button */
+.bj .bp-form { max-width: 560px; flex-wrap: wrap; }
+.bj .bp-form input { flex: 1 1 0; }
+.bj .bp-form .btn { flex: none; min-width: 112px; padding: 0 24px; justify-content: center; }
+@media (max-width: 760px) { .bj .bp-form .btn { flex: none; min-width: 96px; padding: 0 20px; } .bj .bp-form input { padding: 0 18px; } }
+.bj .bp-form .join__msg { flex: 1 1 100%; margin: 4px 0 0; }
+.bj .bp-form .join__msg:empty { display: none; }
+
+/* browser autofill: keep the field dark instead of the browser's bright fill */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink); caret-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset, inset 0 0 0 1px var(--line2);
+  transition: background-color 9999s 0s;
+}
+.bp-form input:-webkit-autofill:focus, .join input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px #1d1d1d inset, inset 0 0 0 2px var(--berry); }
