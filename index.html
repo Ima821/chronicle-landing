@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chronicle: a brag file that writes itself, for Mac</title>
+<title>Chronicle: a brag file that writes itself</title>
 <meta name="description" content="Capture your accomplishments as they happen. Chronicle documents them for you, so your next review, interview or CV starts with evidence.">
 <meta property="og:title" content="Chronicle: a brag file that writes itself">
 <meta property="og:description" content="Highlight good work anywhere on your Mac. Chronicle saves it to your brag file.">
@@ -56,7 +56,12 @@
       <a class="nav__link" href="#privacy">Privacy</a>
       <!-- SIGN_IN_URL -->
       <a class="btn btn--sm btn--light" href="#signin">Sign in</a>
+      <button class="nav__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navSheet"><span></span><span></span></button>
     </nav>
+  </div>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
   </div>
 </header>
 
@@ -69,8 +74,10 @@
       <h1><span class="ln">A brag file that</span> <span class="ln berry serif">writes itself.</span></h1>
       <p class="lead">Highlight good work anywhere on your Mac.<br class="br"> Chronicle saves it to your brag&nbsp;file.</p>
       <!-- DOWNLOAD_URL: replace href with the .dmg link -->
+      <div class="cta">
       <a class="btn btn--lg" href="#download" data-download><img class="apple" src="assets/apple.svg" alt="" width="15" height="18">Download the macOS app</a>
       <p class="req">For Apple silicon Macs on macOS&nbsp;13 or later</p>
+      </div>
     </div>
 
     <div class="yr" id="yr" aria-label="A year of work from January to December. When something good happens at work, Chronicle saves it to your brag file. Drag along the year to move through it.">

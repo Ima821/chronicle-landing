@@ -14,6 +14,15 @@
   // ---------- nav ----------
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 20);
+  // phones: the list menu opens a sheet under the bar
+  const menu = $('.nav__menu', nav), sheet = $('#navSheet');
+  if (menu && sheet) {
+    const open = (on) => { menu.setAttribute('aria-expanded', on); sheet.hidden = !on; nav.classList.toggle('is-open', on); };
+    menu.addEventListener('click', () => open(sheet.hidden));
+    sheet.addEventListener('click', (e) => { if (e.target.closest('a')) open(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+    addEventListener('resize', () => { if (innerWidth > 760) open(false); });
+  }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // ---------- footer form ----------
@@ -283,7 +292,8 @@
     cmp.addEventListener('pointerup', stop); cmp.addEventListener('pointercancel', stop);
     cmp.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') set(v - 5); if (e.key === 'ArrowRight') set(v + 5); });
     seg.forEach((b) => b.addEventListener('click', () => { cmp.classList.add('glide'); set(+b.dataset.x); }));
-    if (mobile()) set(100);
+    let touched = false, chain = 0; cmp.addEventListener('pointerdown', () => { if (mobile()) touched = true; });
+    if (mobile()) set(50);
 
     // the nagging keeps arriving on the Without side
     const P = [
@@ -306,10 +316,12 @@
       if (!on) { run.alive = false; return; }
       nag();
       // one slow sweep the first time, so both sides are seen
-      if (swept || RM) return; swept = true;
-      if (mobile()) { // phones: the line slides across once and back, so it reads as a slider
-        const t0 = performance.now(); const step = (now) => { if (dragging) return; const k = clamp((now - t0) / 2600); set(100 - 62 * Math.sin(k * Math.PI)); if (k < 1) requestAnimationFrame(step); };
-        setTimeout(() => requestAnimationFrame(step), 600); return; }
+      if (RM) return; if (swept && !mobile()) return; if (swept && touched) return; swept = true;
+      if (mobile()) { // phones: the line rests in the middle and nudges left and right every few seconds until touched
+        const id = ++chain; const nudge = () => { if (touched || id !== chain || !run.alive) return; const t0 = performance.now();
+          const step = (now) => { if (dragging || touched || id !== chain) return; const k = clamp((now - t0) / 2400); set(50 + 30 * Math.sin(k * Math.PI * 2) * (1 - k * .5)); if (k < 1) requestAnimationFrame(step); else { set(50); setTimeout(nudge, 4000); } };
+          requestAnimationFrame(step); };
+        setTimeout(nudge, 700); return; }
       const t0 = performance.now();
       const step = (now) => { if (dragging) return; const k = clamp((now - t0) / 3400); set(58 + 30 * Math.sin(k * Math.PI * 2) * (1 - k)); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
