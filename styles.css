@@ -998,3 +998,11 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 @media (min-width: 761px) { .fr__star { left: calc(29% - min(190px, 15%)); top: 68px; } }
 @media (min-width: 761px) and (max-width: 1180px) { .fr__star { left: calc(29% - 15.5%); } }
 @media (max-width: 760px) { .fr__knob { display: none !important; } }
+
+/* Save section: one card (no panel-in-card), no list dots */
+.sv-panel { padding: 0; gap: 0; }
+.sv-panel .sv-in { background: none; border-radius: 0; }
+.sv-panel .sv-ent { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--line); margin: 0 !important; padding-inline: 22px; }
+.sv-panel .sv-ent.on { padding-block: 18px; }
+.sv-list i { display: none; }
+.sv-list button { grid-template-columns: 1fr; }
