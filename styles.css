@@ -945,3 +945,13 @@ svg use { pointer-events: none; }
 .bj .bp-back { margin-top: 36px; }
 .is-joined .bj .bp-pre { position: static; }
 @media (max-width: 760px) { .bj .bp-sub br { display: none; } .bj .bp-form .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* privacy notice: centred reading column */
+.lg .lg__col { max-width: 680px; margin-inline: auto; }
+.lg__head { text-align: center; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.lg .lg__head .bp-h { margin-top: 0; }
+.lg__date { margin-top: 16px; font-size: 14px; color: var(--faint); }
+.lg .lg__lead { margin-top: 48px; font-size: 19px; color: var(--ink); }
+.lg h2 { margin-top: 44px; font-size: 20px; }
+.lg h2 + p { margin-top: 10px; }
+@media (max-width: 760px) { .lg__col { text-align: left; } .lg__head { text-align: center; padding-bottom: 36px; } .lg .lg__lead { margin-top: 36px; font-size: 17px; } .lg h2 { margin-top: 36px; font-size: 19px; } }
