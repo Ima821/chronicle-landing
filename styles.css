@@ -1078,5 +1078,6 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 @media (max-width: 760px) {
   .fr__cmp { transition: height .5s var(--ease); }
   .fr__side--a { align-items: start; } .fr__side--a > .fr__star { margin: 0; }
-  .hero { padding-top: 112px; }
+  .hero { padding-top: 120px; }
 }
+@media (max-width: 760px) { main.lg { padding-top: 120px; } }
