@@ -273,8 +273,10 @@
     seg.forEach((b) => b.addEventListener('click', () => { touched = true; cmp.classList.add('glide'); set(+b.dataset.x); }));
     cmp.addEventListener('pointerdown', () => { if (mobile()) touched = true; });
     if (mobile()) set(100);
-    const list = $('#frList'); if (list) { const edge = () => list.classList.toggle('end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
-      list.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); if ('ResizeObserver' in window) new ResizeObserver(edge).observe(list); edge(); }
+    // the brag file shows as many whole entries as fit: no scrolling inside the card
+    const list = $('#frList'); if (list) { const es = $$('.fr__e', list);
+      const fit = () => { es.forEach((e) => { e.hidden = false; }); for (let i = es.length - 1; i > 0 && list.scrollHeight > list.clientHeight + 1; i--) es[i].hidden = true; };
+      addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(list); fit(); }
 
     // the nagging keeps arriving on the Without side
     const P = [

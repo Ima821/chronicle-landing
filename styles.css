@@ -1039,16 +1039,36 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .nt__p p { text-wrap: balance; }
 .nt__p { gap: 14px; }
 
-/* privacy section: three matching cards instead of divider lines */
-.pv__grid { gap: 16px; }
-.pv__f, .pv__f + .pv__f { padding: 36px 28px 32px; border: 0; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--line2); gap: 24px; align-content: start; }
-.pv__f figcaption { font-size: 17px; color: var(--ink); max-width: 16em; text-wrap: balance; }
+/* privacy section: open columns (no boxes), captions aligned */
 .pv__you { height: 28px; padding-left: 3px; }
-@media (max-width: 760px) {
-  .pv__grid { gap: 12px; }
-  .pv__f, .pv__f + .pv__f { padding: 28px 20px 26px; border-top: 0; }
-  .pv__art { grid-template-rows: 130px 28px; gap: 16px; } .pv__vis { height: 130px; }
-}
+.pv__f figcaption { text-wrap: balance; }
+
 /* note: "investment" icon — four rising bars with a growth arrow over them */
 .nt__pf svg { width: 24px; height: 24px; stroke-width: 1.9; }
 .nt__pf svg .b { fill: rgb(255 255 255 / .55); stroke: none; }
+
+/* With Chronicle card: no scroll-inside-a-scroll (it shook on phones); all four entries fit */
+.fr__list { overflow: hidden; -webkit-mask: none; mask: none; overscroll-behavior: auto; }
+.fr__file { overflow: hidden; }
+.fr__cmp { height: clamp(540px, calc(100svh - 300px), 620px); }
+.fr__e { padding-block: 10px; }
+@media (max-width: 760px) { .fr__cmp { height: 600px; } }
+.fr__e[hidden] { display: none; }
+
+/* note: metric icon sits in the same grey pill as the emoji, the icon itself is green */
+.nt__pf { width: auto; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--pill); box-shadow: none; vertical-align: middle; --r: -4deg; }
+.nt__pf svg { width: 20px; height: 20px; stroke: var(--t-outc); stroke-width: 2.1; }
+.nt__pf svg .b { fill: var(--t-outc); opacity: .6; }
+
+/* small print under the email forms: the full width of the field, plain wrapping */
+.end .form-note, .bj .form-note { text-wrap: wrap; max-width: none; }
+
+/* Save section on phones: the four kinds become a 2x2 set of tabs above the card */
+@media (max-width: 760px) {
+  .sv-list { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sv-list button, .sv-list button:last-child { padding: 12px 14px; border: 0; border-radius: 12px; background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; justify-items: center; text-align: center; }
+  .sv-list b { font-size: 15px; letter-spacing: 0; }
+  .sv-list small { display: none; }
+  .sv-list button.on { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px var(--line2); }
+  .sv-list button::after { top: auto; bottom: 0; height: 2px; background: var(--berry); }
+}
