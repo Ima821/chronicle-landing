@@ -5,11 +5,11 @@ window.HowKit = (() => {
     keys: () => `${bar('Any app on your Mac')}<div class="hs__body"><div class="hk__keys"><div class="hk__key"><b>⇧</b>shift</div><div class="hk__key"><b>⇧</b>shift</div></div>
       <p class="hk__pill"><img src="assets/chronicle-icon.png" alt=""><span><b>Chronicle</b><span class="hk__long"> · highlight what you want to save</span></span></p></div>`,
     highlight: () => `${bar('<img src="assets/Slack.png" alt="">Slack · #team')}<div class="hs__body"><div class="hh__msg"><span class="hh__face">P</span><div>
-      <p class="hh__who"><b>Priya</b><span>10:42 AM</span></p><p class="hh__txt"><span class="hh__sel">The new onboarding is performing really well. Great work!</span></p></div></div>
+      <p class="hh__who"><b>Priya</b><span>10:42 AM</span></p><p class="hh__txt"><span class="hh__sel">The new onboarding is performing really well. Activation is up 18% since launch, and setup tickets have nearly halved. Testing every step with real customers made the difference. Great work!</span></p></div></div>
       <span class="sv-saved hh__saved"><img src="assets/chronicle-icon.png" width="16" height="16" alt="">Saved to Chronicle</span></div>`,
     sort: () => `${bar('<img src="assets/chronicle-icon.png" alt="">Chronicle')}<div class="hs__body"><div class="hc">
-      <div class="hc__card"><div class="hc__slot"><span class="chip" data-t="recog">Recognition</span></div><p>Praised for the new onboarding</p><small>Slack message · Today</small></div>
-      <p class="hc__ai"><i></i>AI is sorting what you saved</p>
+      <div class="hc__card"><div class="hc__slot"><span class="chip" data-t="recog">Recognition</span></div><p class="hc__q">“The new onboarding is performing really well. Activation is up 18% since launch, and setup tickets have nearly halved. Testing every step with real customers made the difference. Great work!”</p><small>Slack message from Priya · Today</small></div>
+      <p class="hc__ai"><i></i>Chronicle’s AI is sorting what you saved</p>
       <div class="hc__kinds"><span class="chip" data-t="done">Completed work</span><span class="chip" data-t="outc">Outcome</span><span class="chip" data-t="recog">Recognition</span><span class="chip" data-t="feed">Feedback</span></div></div></div>`,
     timeline: () => {
       const P = [[.06, 46, 'outc'], [.12, 70, 'recog'], [.2, 38, 'done'], [.29, 58, 'feed'], [.37, 84, 'outc'], [.45, 44, 'done'], [.55, 66, 'recog'], [.63, 50, 'done'], [.71, 90, 'outc'], [.8, 40, 'feed'], [.88, 62, 'done'], [.95, 76, 'recog']];

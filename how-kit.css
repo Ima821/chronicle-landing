@@ -99,3 +99,15 @@
   .hc { width: min(540px, 100%); gap: 22px; } .hc__card { padding: 20px 22px; } .hc__card p { font-size: 18px; } .hc__ai { font-size: 14px; }
   .ht__count b { font-size: 56px; } .ht__tag .hc__card { width: 290px; }
 }
+
+/* long saves: the highlight and the saved card carry a full message, not a one-liner */
+.hh__txt { font-size: 16px; line-height: 1.55; }
+.on .hh__sel { animation-duration: 2s; }
+.on .hh__saved { animation-delay: 2.7s; }
+.hc__card p.hc__q { font-size: 14.5px; font-weight: 400; line-height: 1.55; color: var(--ink2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.on .hc__slot .chip { animation-delay: 2.7s; }
+@container (min-width: 600px) { .hh__txt { font-size: 18px; } .hc__card p.hc__q { font-size: 16px; } }
+@container (max-width: 520px) { .hh__txt { font-size: 13.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; } .hc__card p.hc__q { font-size: 13px; -webkit-line-clamp: 3; } .hc { gap: 12px; } .hc__card { padding: 12px 14px; } }
+@media (max-width: 600px) { .hs { aspect-ratio: 1 / 1.12; } }
+@container (max-width: 520px) { .hh__txt { -webkit-line-clamp: 7; } .hh__saved { bottom: 5%; } .hh__msg { margin-bottom: 40px; } }
+@container (max-width: 520px) { .hc__ai { font-size: 12.5px; } }
