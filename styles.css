@@ -704,3 +704,21 @@ svg use { pointer-events: none; }
   .nav__sheet a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 12px; font-size: 17px; color: var(--ink); text-decoration: none; background: rgb(255 255 255 / .04); }
 }
 .nav.is-open { background: rgb(10 10 10 / .96); }
+
+/* ---------- round 5: a light travels around the pink buttons' edge ----------
+   ::before is the face plus a 2px ring (gradient-border trick, so it keeps the pill radius);
+   ::after is the same light blurred behind the face, so it blooms outward as it passes. */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn:not(.btn--light):not(.btn--ghost) { position: relative; isolation: isolate; background: transparent;
+  --face: linear-gradient(180deg, #e7a3ca, var(--berry)); box-shadow: 0 10px 24px -10px rgb(0 0 0 / .7); }
+.btn:not(.btn--light):not(.btn--ghost):hover { background: transparent; --face: linear-gradient(180deg, #efb3d5, #e19bc3); box-shadow: 0 14px 30px -10px rgb(0 0 0 / .8); }
+.btn:not(.btn--light):not(.btn--ghost)::before,
+.btn:not(.btn--light):not(.btn--ghost)::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; animation: sweep 3s linear infinite; }
+.btn:not(.btn--light):not(.btn--ghost)::before { z-index: -1; border: 2px solid transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4);
+  background: var(--face) padding-box,
+    conic-gradient(from var(--sweep), #eeb6d6 0deg 215deg, #f6c4df 255deg, #fff 300deg, #ffe3f2 318deg, #e58fc0 338deg, #eeb6d6 360deg) border-box; }
+.btn:not(.btn--light):not(.btn--ghost)::after { z-index: -2;
+  background: conic-gradient(from var(--sweep), transparent 0deg 240deg, #f6c4df 270deg, #fff 300deg, #e58fc0 335deg, transparent 360deg);
+  filter: blur(9px); opacity: .7; }
+.btn:not(.btn--light):not(.btn--ghost):hover::before, .btn:not(.btn--light):not(.btn--ghost):hover::after { animation-duration: 1.5s; }
+@keyframes sweep { to { --sweep: 360deg; } }
