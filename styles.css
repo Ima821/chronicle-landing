@@ -1033,3 +1033,8 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .foot__social:hover { color: var(--ink); background: rgb(255 255 255 / .09); translate: 0 -2px; }
 .foot__social svg { width: 17px; height: 17px; fill: currentColor; }
 @media (max-width: 760px) { .foot__grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; } .foot__brand { grid-column: 1 / -1; } }
+
+/* founder's note: even line breaks, one small picture per sentence, a shorter pinned scroll */
+.nt { height: 420svh; }
+.nt__p p { text-wrap: balance; }
+.nt__p { gap: 14px; }
