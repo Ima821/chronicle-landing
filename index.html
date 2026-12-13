@@ -11,8 +11,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preload" href="assets/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <!-- Accent italic: Instrument Serif (free) stands in for Exposure (205TF, licence needed). Add Exposure's @font-face and it takes over: see --serif in styles.css. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -284,6 +283,7 @@
       <button class="btn" type="submit">Join private beta</button>
       <p class="join__msg" role="status" aria-live="polite"></p>
     </form>
+    <p class="form-note">We’ll only use your email for your beta invite. <a href="privacy">Privacy notice</a></p>
   </div>
 
   <div class="year" id="year" aria-label="A year from January to December. Pins rise as accomplishments are saved; the larger pins open to show the entry.">
@@ -319,7 +319,7 @@
       <a href="#instagram">Instagram</a>
     </nav>
   </div>
-  <div class="foot__base"><div class="wrap"><p>© 2026 Chronicle</p><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div>
+  <div class="foot__base"><div class="wrap"><p>© 2026 Chronicle · <a class="foot__lnk" href="privacy">Privacy notice</a></p><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div>
 </footer>
 
 <script src="app.js"></script>

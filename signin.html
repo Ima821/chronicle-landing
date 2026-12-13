@@ -10,8 +10,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preload" href="assets/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bp-body">
@@ -55,6 +54,7 @@
           <button class="btn" type="submit">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="join__msg" role="status" aria-live="polite"></p>
         </form>
+        <p class="form-note">We’ll only use your email for your beta invite. <a href="privacy">Privacy notice</a></p>
       </div>
         <div class="bp-done">
           <p class="bp-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></p>
@@ -76,7 +76,7 @@
     </div>
   </div>
 </main>
-<footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle</p><a href="./"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
+<footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle · <a class="bp-foot__lnk" href="privacy">Privacy notice</a></p><a href="./"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
 <script src="beta.js"></script>
 </body>
 </html>
