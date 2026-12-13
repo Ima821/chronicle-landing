@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How it works · concept B</title>
-<meta name="robots" content="noindex">
+<title>How Chronicle works</title>
 <meta name="description" content="Press Shift twice, highlight good work in any app, and Chronicle sorts it onto your timeline.">
 <meta property="og:title" content="How Chronicle works">
 <meta property="og:description" content="Press Shift twice, highlight good work in any app, and Chronicle sorts it onto your timeline.">
@@ -24,16 +23,20 @@
 .hw-cta { padding: 160px 0 120px; display: grid; justify-items: center; gap: 40px; text-align: center; }
 .hw-cta h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 600; }
 @media (max-width: 760px) { .hw { padding-top: 112px; } .hw-h { font-size: 48px; } .hw-lead { font-size: 17px; } .hw-cta { padding: 96px 0 80px; } .hw-cta h2 { font-size: 40px; } }
-.cx-tag { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 60; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 7px; border-radius: 999px; background: #1b1b1b; box-shadow: 0 0 0 1px #333, 0 12px 30px -10px #000; font-size: 13px; color: var(--ink2); white-space: nowrap; } @media (max-width: 760px) { .cx-tag { max-width: calc(100vw - 24px); white-space: normal; height: auto; padding: 7px 14px 7px 7px; font-size: 12px; line-height: 1.35; } } .cx-tag b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #0a0a0a; }
-.b-head { text-align: center; display: grid; justify-items: center; } .b-head .hw-lead { margin-inline: auto; }
-.b-grid { margin-top: 80px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.b-card { grid-column: span 2; display: grid; align-content: start; gap: 28px; padding: 28px; border-radius: 28px; background: #101010; box-shadow: 0 0 0 1px var(--line2); }
-.b-card.b-wide { grid-column: span 3; }
-.b-card h2 { margin-top: 14px; font-size: clamp(24px, 2vw, 30px); }
-.b-card .hs { box-shadow: 0 0 0 1px var(--line2); }
-.b-card.b-wide .hs { aspect-ratio: 16 / 9; }
-.b-card:not(.b-wide) .hs { aspect-ratio: 4 / 3.3; }
-@media (max-width: 900px) { .b-grid { grid-template-columns: 1fr; margin-top: 48px; } .b-card, .b-card.b-wide { grid-column: auto; padding: 20px; } .b-card .hs, .b-card.b-wide .hs, .b-card:not(.b-wide) .hs { aspect-ratio: 16 / 12; } }
+
+.a-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 80px; }
+.a-steps .hw-step { position: relative; min-height: calc(100svh - 64px); display: grid; align-content: center; opacity: .32; transition: opacity .4s; }
+.a-steps .hw-step.is-on { opacity: 1; }
+.a-steps .hw-step.is-on .hw-n { background: var(--berry); color: #0a0a0a; box-shadow: none; }
+.a-stick { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; align-content: center; }
+.a-stage { position: relative; display: grid; }
+.a-sc { grid-area: 1 / 1; opacity: 0; translate: 0 12px; transition: opacity .45s, translate .6s var(--ease); }
+.a-sc.is-on { opacity: 1; translate: 0 0; }
+.a-inline { display: none; }
+.hw-intro { padding-bottom: 0; }
+@media (min-width: 901px) { .hw { padding-top: 112px; } .hw-h { font-size: clamp(48px, 5vw, 72px); } .hw-lead { margin-top: 14px; } .a-grid { margin-top: calc(-1 * (100svh - 64px) / 2 + 300px); } }
+.a-steps .hw-step:last-child { min-height: calc(100svh - 64px); }
+@media (max-width: 900px) { .a-grid { grid-template-columns: 1fr; gap: 0; } .a-stick { display: none; } .a-steps .hw-step { opacity: 1; min-height: 0; padding: 64px 0 0; } .a-inline { display: block; margin-top: 28px; } .hw-intro { padding-bottom: 0; } }
 </style>
 </head>
 <body class="bp-body">
@@ -60,21 +63,24 @@
   </div>
 </header>
 <main id="main" class="hw">
-<p class="cx-tag"><b>B</b>Bento: all four steps on one screen, each one playing</p><div class="wrap b-head"><h1 class="hw-h">How Chronicle <span class="serif berry">works.</span></h1><p class="hw-lead">Save good work the moment it happens, without leaving what you’re doing.</p></div>
-  <div class="wrap b-grid">
-    <article class="b-card hw-step b-wide"><div class="b-copy"><span class="hw-n">1</span><h2>Press Shift twice.</h2><p>Chronicle opens over whatever app you’re in.</p></div><div data-scene="keys"></div></article>
-    <article class="b-card hw-step"><div class="b-copy"><span class="hw-n">2</span><h2>Highlight the good work.</h2><p>A Slack message, an email, a Linear issue. Anything that shows you did well.</p></div><div data-scene="highlight"></div></article>
-    <article class="b-card hw-step"><div class="b-copy"><span class="hw-n">3</span><h2>Chronicle sorts it.</h2><p>AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p></div><div data-scene="sort"></div></article>
-    <article class="b-card hw-step b-wide"><div class="b-copy"><span class="hw-n">4</span><h2>Watch your year build.</h2><p>Every save lands on your timeline, ready for your next review, interview or CV.</p></div><div data-scene="timeline"></div></article>
+<div class="wrap hw-intro"><h1 class="hw-h">How Chronicle <span class="serif berry">works.</span></h1><p class="hw-lead">Save good work the moment it happens, without leaving what you’re doing.</p></div>
+  <div class="wrap a-grid">
+    <div class="a-steps">
+      <div class="hw-step" data-i="0"><span class="hw-n">1</span><h2>Press Shift twice.</h2><p>Chronicle opens over whatever app you’re in.</p><div class="a-inline" data-scene="keys"></div></div>
+      <div class="hw-step" data-i="1"><span class="hw-n">2</span><h2>Highlight the good work.</h2><p>A Slack message, an email, a Linear issue. Anything that shows you did well.</p><div class="a-inline" data-scene="highlight"></div></div>
+      <div class="hw-step" data-i="2"><span class="hw-n">3</span><h2>Chronicle sorts it.</h2><p>AI reads what you saved and files it as Completed work, Outcome, Recognition or Feedback.</p><div class="a-inline" data-scene="sort"></div></div>
+      <div class="hw-step" data-i="3"><span class="hw-n">4</span><h2>Watch your year build.</h2><p>Every save lands on your timeline, ready for your next review, interview or CV.</p><div class="a-inline" data-scene="timeline"></div></div>
+    </div>
+    <div class="a-stick"><div class="a-stage"><div class="a-sc is-on" data-scene="keys"></div><div class="a-sc" data-scene="highlight"></div><div class="a-sc" data-scene="sort"></div><div class="a-sc" data-scene="timeline"></div></div></div>
   </div>
 <div class="wrap"><section class="hw-cta"><h2>Start your brag file <span class="serif berry">today.</span></h2><a class="btn btn--lg" href="beta">Join private beta<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></section></div>
 </main>
 <footer class="bp-foot"><div class="wrap"><p>© 2026 Chronicle</p><a href="./"><svg><use href="#i-back"/></svg>Back to Chronicle</a></div></footer>
 <script src="beta.js"></script>
 <script src="how-kit.js"></script>
-<script>(() => { const sc = [...document.querySelectorAll('[data-scene]')], seen = new Map();
-  const io = new IntersectionObserver((es) => es.forEach((e) => { seen.set(e.target, e.isIntersecting); if (e.isIntersecting) HowKit.play(e.target); }), { threshold: .4 });
-  sc.forEach((s) => io.observe(s));
-  setInterval(() => sc.forEach((s, i) => { if (seen.get(s)) setTimeout(() => HowKit.play(s), i * 300); }), 6500); })();</script>
+<script>(() => { const steps = [...document.querySelectorAll('.a-steps .hw-step')], sc = [...document.querySelectorAll('.a-sc')], wrapEl = document.querySelector('.a-steps'); let cur = -1;
+  const set = (i) => { if (i === cur) return; cur = i; steps.forEach((s, j) => s.classList.toggle('is-on', j === i)); sc.forEach((s, j) => s.classList.toggle('is-on', j === i));  HowKit.play(sc[i]); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' }); steps.forEach((s) => io.observe(s)); set(0);
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) HowKit.play(e.target); }), { threshold: .5 }); document.querySelectorAll('.a-inline').forEach((s) => io2.observe(s)); })();</script>
 </body>
 </html>

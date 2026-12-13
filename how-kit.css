@@ -65,7 +65,7 @@
 .ht__pin::after { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--c, var(--berry)); opacity: 0; }
 .on .ht__pin { animation: grow .5s var(--d) var(--ease) forwards; }
 .on .ht__pin::after { animation: pop .3s calc(var(--d) + .25s) forwards; }
-@keyframes grow { to { height: var(--h); } }
+@keyframes grow { to { height: calc(var(--h) * var(--hs, 1)); } }
 .ht__tag { position: absolute; right: 6%; top: 18%; opacity: 0; translate: 0 8px; }
 .on .ht__tag { animation: rise2 .5s 3.3s var(--ease) forwards; }
 @keyframes rise2 { to { opacity: 1; translate: 0 0; } }
@@ -84,7 +84,18 @@
   .hk__pill .hk__long { display: none; }
   .hh__txt { font-size: 15px; }
   .hh__msg { margin-bottom: 34px; } .hh__saved { right: 6%; bottom: 6%; }
-  .ht__count b { font-size: 34px; }
+  .ht__count b { font-size: 34px; } .ht { --hs: .55; }
   .ht__tag { display: none; }
   .ht__m { font-size: 9.5px; }
+}
+
+/* wide scenes (the how-it-works page): content sized to the screen it sits in */
+.hs { aspect-ratio: 16 / 10.5; }
+@container (min-width: 600px) {
+  .hk__keys { gap: 22px; margin-bottom: 40px; } .hk__key { width: 150px; }
+  .hk__pill { bottom: 14%; height: 52px; font-size: 16px; } .hk__pill img { width: 34px; height: 34px; }
+  .hh__msg { width: min(540px, 100%); grid-template-columns: 48px 1fr; gap: 14px; } .hh__face { width: 48px; height: 48px; font-size: 18px; }
+  .hh__who { font-size: 16px; } .hh__txt { font-size: 21px; } .hh__saved { right: 8%; bottom: 12%; }
+  .hc { width: min(540px, 100%); gap: 22px; } .hc__card { padding: 20px 22px; } .hc__card p { font-size: 18px; } .hc__ai { font-size: 14px; }
+  .ht__count b { font-size: 56px; } .ht__tag .hc__card { width: 290px; }
 }
