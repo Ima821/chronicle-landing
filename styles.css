@@ -622,12 +622,28 @@ svg use { pointer-events: none; }
 .thread svg { width: 16px; height: 16px; fill: none; stroke: var(--berry); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { .thread b { width: 28px; height: 28px; } .thread svg { width: 12px; height: 12px; } .thread span { height: 16px; } }
 
-/* phones: every heading 48px and centred, hero copy centred with it */
+/* phones: every heading 48px and centred; 16px heading to subtext, 40px text to visual, 16px control to its visual */
 @media (max-width: 760px) {
+  :root { --hd: 40px; }
   .hero h1, .ask h2, .fr h2, .sv-h2, .pv h2, .end h2 { font-size: 48px; line-height: 1.08; text-align: center; margin-inline: auto; }
   .hero h1 .ln, .ask h2 .ln { white-space: normal; }
-  .ask h2 .serif { font-size: .6em; line-height: 1.15; }
-  .hero__copy { text-align: center; } .hero .lead { margin-inline: auto; }
-  .ask__head, .fr__head { justify-items: center; text-align: center; } .ask__tabs { justify-self: center; }
-  .fr__sub { margin-inline: auto; }
+  .ask h2 .serif { font-size: .6em; line-height: 1.15; margin-top: 16px; }
+  .hero__copy { text-align: center; } .hero .lead { margin: 16px auto 0; }
+  .hero .btn--lg { margin-top: 24px; height: 52px; padding: 0 24px; font-size: 16px; }
+  .ask__head, .fr__head { justify-items: center; text-align: center; gap: 0; }
+  .fr__sub { margin: 16px auto 0; }
+  /* the four moments sit in an even 2 x 2 switch, nothing scrolls sideways */
+  .ask__tabs { margin-top: var(--hd); justify-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; overflow: visible; }
+  .ask__tabs button { height: 40px; padding: 0 8px; font-size: 14px; }
+  .ask__win { margin-top: 16px; }
+  .fr__seg { margin-top: var(--hd); justify-self: center; }
+  .fr__cmp { margin-top: 16px; height: 456px; }
+  .fr__pings { left: 16px; right: 16px; top: 64px; }
+  .fr__star { top: 140px; }
+  .sv-list { margin-top: var(--hd); }
+  .sv-h2 { text-align: center; }
+}
+/* phones: panels sit still in their place, so the spacing above them never shifts while scrolling */
+@media (max-width: 760px) {
+  .rv--panel, .sd .rv--panel { translate: none; scale: none; animation: none; }
 }
