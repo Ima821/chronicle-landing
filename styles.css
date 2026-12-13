@@ -932,3 +932,16 @@ svg use { pointer-events: none; }
 .si__new a:hover { text-decoration-color: var(--berry); }
 .si .bp-sub { text-wrap: balance; }
 @media (max-width: 760px) { .bp-foot .wrap { flex-direction: column-reverse; align-items: flex-start; gap: 14px; } .bp-foot a { white-space: nowrap; } }
+
+/* join page: same centred layout as sign-in */
+.bj { display: grid; justify-items: center; width: 100%; }
+.bj .bp-pre, .bj .bp-done { display: grid; justify-items: center; width: 100%; }
+.bj .bp-h { margin-top: 28px; }
+.bj .bp-sub { margin-top: 16px; text-wrap: balance; }
+.bj .bp-form { margin: 40px auto 0; width: 100%; max-width: 500px; justify-content: center; }
+.bj .join__msg { width: 100%; text-align: center; }
+.bj .form-note { margin-top: 16px; text-wrap: balance; }
+.bj .bp-done .bp-h { margin-top: 24px; }
+.bj .bp-back { margin-top: 36px; }
+.is-joined .bj .bp-pre { position: static; }
+@media (max-width: 760px) { .bj .bp-sub br { display: none; } .bj .bp-form .btn { flex: 1 1 100%; justify-content: center; } }
