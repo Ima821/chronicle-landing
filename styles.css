@@ -971,3 +971,11 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   transition: background-color 9999s 0s;
 }
 .bp-form input:-webkit-autofill:focus, .join input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px #1d1d1d inset, inset 0 0 0 2px var(--berry); }
+
+/* footer join form: same shape as the join page */
+.join { width: min(560px, 100%); flex-wrap: wrap; }
+.join input { flex: 1 1 0; max-width: none; height: 56px; padding: 0 22px; font: 400 17px "Inter", sans-serif; transition: box-shadow .2s, background .2s; }
+.join .btn { flex: none; height: 56px; min-width: 112px; padding: 0 24px; justify-content: center; }
+.join__msg { margin-top: 4px; }
+.join__msg:empty { display: none; }
+@media (max-width: 760px) { .join .btn { flex: none; min-width: 96px; padding: 0 20px; } .join input { padding: 0 18px; } }
