@@ -56,6 +56,21 @@
     });
   }
 
+  // ---------- section links scroll without putting #how / #privacy in the address ----------
+  const RMs = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (id, smooth) => { const t = id === 'top' ? document.body : document.getElementById(id); if (!t) return false;
+    if (id === 'top') scrollTo({ top: 0, behavior: smooth && !RMs ? 'smooth' : 'auto' }); else t.scrollIntoView({ behavior: smooth && !RMs ? 'smooth' : 'auto', block: 'start' });
+    if (id === 'main') t.focus?.({ preventScroll: true }); return true; };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = a.getAttribute('href').slice(1); if (!id || !(id === 'top' || document.getElementById(id))) return;
+    e.preventDefault(); go(id, true);
+  });
+  // arriving from another page with #how: land on the section, then tidy the address
+  addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (id === 'top' || document.getElementById(id))) { history.replaceState(null, '', location.pathname + location.search); go(id, true); } });
+  if (location.hash) { const id = decodeURIComponent(location.hash.slice(1));
+    if (id === 'top' || document.getElementById(id)) { history.replaceState(null, '', location.pathname + location.search); addEventListener('load', () => go(id, false), { once: true }); } }
+
   // ---------- subpages: the phone menu ----------
   const nav = $('#nav'); if (!nav || window.__chronicleNav) return;
   const menu = $('.nav__menu', nav), sheet = $('#navSheet');
