@@ -1081,3 +1081,6 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   .hero { padding-top: 128px; }
 }
 @media (max-width: 760px) { main.lg { padding-top: 128px; } }
+/* nav buttons sized like Roma: 34px tall, 16px sides, 13.5px medium */
+.nav .btn--sm { height: 34px; padding: 0 16px; font-size: 13.5px; font-weight: 500; letter-spacing: 0; }
+@media (max-width: 760px) { .nav__menu { width: 34px; height: 34px; } }
