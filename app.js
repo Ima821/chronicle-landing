@@ -294,6 +294,8 @@
     seg.forEach((b) => b.addEventListener('click', () => { cmp.classList.add('glide'); set(+b.dataset.x); }));
     let touched = false, chain = 0; cmp.addEventListener('pointerdown', () => { if (mobile()) touched = true; });
     if (mobile()) set(50);
+    const list = $('#frList'); if (list) { const edge = () => list.classList.toggle('end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
+      list.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); if ('ResizeObserver' in window) new ResizeObserver(edge).observe(list); edge(); }
 
     // the nagging keeps arriving on the Without side
     const P = [
