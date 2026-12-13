@@ -979,3 +979,9 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .join__msg { margin-top: 4px; }
 .join__msg:empty { display: none; }
 @media (max-width: 760px) { .join .btn { flex: none; min-width: 96px; padding: 0 20px; } .join input { padding: 0 18px; } }
+
+/* small print under the email forms lines up with the text in the field */
+.end .form-note, .bj .form-note { width: min(560px, 100%); margin-inline: auto; text-align: left; padding-left: 22px; text-wrap: pretty; }
+@media (max-width: 760px) { .end .form-note, .bj .form-note { padding-left: 18px; } }
+.bj .bp-form .join__msg, .join__msg { text-align: left; padding-left: 22px; }
+@media (max-width: 760px) { .bj .bp-form .join__msg, .join__msg { padding-left: 18px; } }
