@@ -604,7 +604,7 @@ svg use { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .nt__pen { display: none; } }
 
 /* a white heart signs off the note */
-.nt__heart { width: 30px; height: 30px; vertical-align: -5px; --r: -8deg; }
+.nt__heart { width: .92em; height: .92em; margin: 0 0 0 .2em; vertical-align: -.14em; --r: 0deg; }
 .nt__heart svg { width: 100%; height: 100%; fill: #fafafa; }
 .nt__p p { text-wrap: balance; }
 
@@ -646,4 +646,38 @@ svg use { pointer-events: none; }
 /* phones: panels sit still in their place, so the spacing above them never shifts while scrolling */
 @media (max-width: 760px) {
   .rv--panel, .sd .rv--panel { translate: none; scale: none; animation: none; }
+}
+
+/* ---------- phones, round 3: windows hug what they show; the compare card is a slider again ---------- */
+@media (max-width: 760px) {
+  .hero .btn--lg { width: auto; margin-top: 40px; }
+  .join { row-gap: 24px; }
+  /* the interview window grows and shrinks with each moment */
+  .ask__win { height: auto; }
+  .ask__room { height: var(--rh, 440px); transition: height .5s var(--ease); }
+  .ask__scene { inset: 0 0 auto 0; }
+  .call { height: auto; grid-template-rows: 150px 150px; padding-bottom: 108px; }
+  .form { height: auto; } .form__main { padding: 22px; }
+  .doc { height: auto; padding: 22px 0; } .page { min-height: 0; }
+  .pf { height: auto; } .pf__img { flex: none; height: 130px; }
+  .picker { top: 52%; }
+  /* the compare card: drag across it, or use the switch; no labels inside */
+  .fr__lbl { display: none; }
+  .fr__knob { display: block; }
+  .fr__knob span { width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: 14px; }
+  .fr__cmp { touch-action: pan-y; }
+  .fr__pings { top: 16px; }
+  .fr__star { top: 92px; }
+  .fr__file { top: 16px; }
+  /* the save card hugs its moment; the saved card opens space only when it arrives */
+  .sv-panel { height: auto; grid-template-rows: auto; gap: 0; }
+  .sv-stage { height: var(--sh, 300px); transition: height .5s var(--ease); }
+  .sv-stage .sv-mo { inset: 22px 22px auto 22px; }
+  .sv-stage .sv-mo__tasks { flex: none; }
+  .sv-stage .sv-spark { flex: none; height: 110px; }
+  .sv-ent { margin-top: 0; max-height: 0; padding-block: 0; overflow: hidden; transition: max-height .5s var(--ease), margin-top .5s var(--ease), padding .5s var(--ease), opacity .3s; }
+  .sv-ent.on { max-height: 200px; margin-top: 14px; padding-block: 14px; }
+  .sv-ent { grid-template-columns: 1fr; gap: 6px; }
+  .sv-ent .sv-saved { grid-row: 1; grid-column: 1; justify-self: start; margin-bottom: 4px; }
+  .fr__cmp { height: 394px; }
 }

@@ -187,16 +187,22 @@
   (() => {
     const room = $('#askRoom'); if (!room) return;
     const tabsEl = $('#askTabs'), title = $('#askTitle'), rec = $('#askRec'), cap = $('#askCap'), toast = $('#askToast'), thought = $('#askThought p');
-    const scenes = $$('.ask__scene', room);
+    const scenes = $$('.ask__scene', room); let at = 0;
+    // everything in the moments runs at this pace; lower is quicker
+    const F = .6, w = (ms) => wait(ms * F);
+    // phones: the window is as tall as the moment it shows, and grows when something new arrives
+    const fit = () => { room.style.setProperty('--rh', innerWidth <= 760 ? scenes[at].offsetHeight + 'px' : ''); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); scenes.forEach((s) => ro.observe(s)); }
+    addEventListener('resize', fit);
     const M = [
-      { label: 'Interview', title: 'Video call · Final interview', ms: 8200, cap: ['You know you’ve done something similar.', 'You just can’t remember the details.'] },
-      { label: 'Performance review', title: 'Annual review · Self review', ms: 7400, cap: ['You’re digging through months of messages,', 'trying to piece together your year.'] },
-      { label: 'CV', title: 'CV.docx', ms: 6800, cap: ['You remember improving the numbers,', 'but you no longer have access to the data.'] },
-      { label: 'Portfolio', title: 'Portfolio · Draft', ms: 7200, cap: ['The project was successful.', 'You just wish you’d saved the evidence.'] },
+      { label: 'Interview', title: 'Video call · Final interview', ms: 8200 * F, cap: ['You know you’ve done something similar.', 'You just can’t remember the details.'] },
+      { label: 'Performance review', title: 'Annual review · Self review', ms: 7400 * F, cap: ['You’re digging through months of messages,', 'trying to piece together your year.'] },
+      { label: 'CV', title: 'CV.docx', ms: 6800 * F, cap: ['You remember improving the numbers,', 'but you no longer have access to the data.'] },
+      { label: 'Portfolio', title: 'Portfolio · Draft', ms: 7200 * F, cap: ['The project was successful.', 'You just wish you’d saved the evidence.'] },
     ];
     const tabs = M.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.innerHTML = `${m.label}<i></i>`; b.addEventListener('click', () => go(i)); tabsEl.append(b); return b; });
-    const type = async (el, s, me, ms = 40) => { for (const c of s) { if (!me.alive) return; el.textContent += c; await wait(ms); } };
-    const erase = async (el, me, ms = 18) => { while (el.textContent && me.alive) { el.textContent = el.textContent.slice(0, -1); await wait(ms); } };
+    const type = async (el, s, me, ms = 40) => { for (const c of s) { if (!me.alive) return; el.textContent += c; await w(ms); } };
+    const erase = async (el, me, ms = 18) => { while (el.textContent && me.alive) { el.textContent = el.textContent.slice(0, -1); await w(ms); } };
     const ping = (icon, t, b) => { $('#tIcon').innerHTML = icon; $('#tTitle').textContent = t; $('#tBody').textContent = b; toast.classList.add('on'); };
     const APP = (n) => `<img src="assets/${n}.png" alt="">`;
 
@@ -208,36 +214,36 @@
         const sub = $('#aSub'), who = $('#aWho'), them = $('#aThem'), you = $('#aYou');
         const say = async (p, line, ms) => { (p === them ? you : them).classList.remove('talk'); p.classList.add('talk'); who.textContent = p === them ? 'Hannah' : 'You'; sub.textContent = ''; await type(sub, line, me, ms); p.classList.remove('talk'); };
         sub.textContent = ''; you.classList.remove('quiet');
-        await say(them, 'Tell me about a time you made a significant impact.', 30); await wait(450);
-        await say(you, 'Um… there was this one project…', 55); you.classList.add('quiet'); await wait(800);
-        await say(them, 'What was the result?', 34); await wait(400);
-        await say(you, 'I’d… have to check.', 70); await wait(700);
+        await say(them, 'Tell me about a time you made a significant impact.', 30); await w(450);
+        await say(you, 'Um… there was this one project…', 55); you.classList.add('quiet'); await w(800);
+        await say(them, 'What was the result?', 34); await w(400);
+        await say(you, 'I’d… have to check.', 70); await w(700);
       },
       async (me) => { // performance review
         const a = $('#rArea'), n = $('#rChars'); a.textContent = '';
-        const t = async (s) => { await type(a, s, me, 55); n.textContent = `${a.textContent.length} / 2,000`; await wait(500); await erase(a, me); n.textContent = '0 / 2,000'; };
-        await wait(300); await t('This year I led');
-        ping(APP('Slack'), 'Maya · Slack', 'Reminder: self reviews are due Friday. Can’t wait to read yours!'); await wait(900);
-        await t('In Q1 I…'); await wait(900);
+        const t = async (s) => { await type(a, s, me, 55); n.textContent = `${a.textContent.length} / 2,000`; await w(500); await erase(a, me); n.textContent = '0 / 2,000'; };
+        await w(300); await t('This year I led');
+        ping(APP('Slack'), 'Maya · Slack', 'Reminder: self reviews are due Friday. Can’t wait to read yours!'); await w(900);
+        await t('In Q1 I…'); await w(900);
       },
       async (me) => { // cv
-        const n = $('#cNum'); n.textContent = ''; await wait(400);
-        for (const s of ['18', '30']) { await type(n, s, me, 120); await wait(450); await erase(n, me, 90); }
-        ping('<svg style="color:var(--t-outc)"><use href="#i-chart"/></svg>', 'Analytics', 'You no longer have access to this workspace.'); await wait(1500);
+        const n = $('#cNum'); n.textContent = ''; await w(400);
+        for (const s of ['18', '30']) { await type(n, s, me, 120); await w(450); await erase(n, me, 90); }
+        ping('<svg style="color:var(--t-outc)"><use href="#i-chart"/></svg>', 'Analytics', 'You no longer have access to this workspace.'); await w(1500);
       },
       async (me) => { // portfolio
         const l = $('#pLink'), c = $('#pCur'), pick = $('#pPick'), q = $('#pQ'), list = $('#pList'), none = $('#pNone');
         pick.classList.remove('on'); list.classList.remove('gone'); none.classList.remove('on'); q.textContent = '';
         c.style.transition = 'none'; c.style.left = '72%'; c.style.top = '78%'; c.offsetWidth; c.style.transition = '';
-        await wait(300); c.style.left = (l.offsetLeft + 70) + 'px'; c.style.top = (l.offsetTop + 22) + 'px'; await wait(950); if (!me.alive) return;
-        c.classList.add('click'); l.classList.add('press'); await wait(160); c.classList.remove('click'); l.classList.remove('press');
-        c.style.opacity = 0; pick.classList.add('on'); await wait(500);
+        await w(300); c.style.left = (l.offsetLeft + 70) + 'px'; c.style.top = (l.offsetTop + 22) + 'px'; await w(950); if (!me.alive) return;
+        c.classList.add('click'); l.classList.add('press'); await w(160); c.classList.remove('click'); l.classList.remove('press');
+        c.style.opacity = 0; pick.classList.add('on'); await w(500);
         await type(q, 'onboarding results', me, 60); if (!me.alive) return;
-        list.classList.add('gone'); await wait(250); none.classList.add('on'); await wait(1700); c.style.opacity = '';
+        list.classList.add('gone'); await w(250); none.classList.add('on'); await w(1700); c.style.opacity = '';
       },
     ];
 
-    let run = { alive: false }, at = 0, prev = -1;
+    let run = { alive: false }, prev = -1;
     const go = async (i) => {
       run.alive = false; const me = run = { alive: true }; at = i;
       while (me.alive) {
@@ -245,12 +251,12 @@
         tabsEl.scrollTo({ left: tabs[at].offsetLeft - tabsEl.offsetLeft - 6, behavior: 'smooth' });
         tabs.forEach((b, j) => { b.classList.toggle('on', j === at); b.setAttribute('aria-selected', j === at); const bar = $('i', b); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; });
         scenes.forEach((s, j) => { s.classList.toggle('on', j === at); s.classList.toggle('out', j === prev && j !== at); });
-        prev = at; title.textContent = M[at].title; rec.style.opacity = at === 0 ? 1 : 0;
+        fit(); prev = at; title.textContent = M[at].title; rec.style.opacity = at === 0 ? 1 : 0;
         thought.innerHTML = `${M[at].cap[0]} <span class="serif">${M[at].cap[1]}</span>`; cap.textContent = M[at].cap.join(' ');
         const bar = $('i', tabs[at]); bar.offsetWidth; bar.style.transition = `transform ${M[at].ms}ms linear`; bar.style.transform = 'scaleX(1)';
         const t0 = performance.now();
         await play[at](me); if (!me.alive) return;
-        room.classList.add('think'); await wait(2300); if (!me.alive) return;
+        room.classList.add('think'); await w(2300); if (!me.alive) return;
         await wait(Math.max(0, M[at].ms - (performance.now() - t0)));
         at = (at + 1) % M.length;
       }
@@ -265,9 +271,16 @@
     const set = (x) => { v = clamp(x, 0, 100); cmp.style.setProperty('--x', v + '%'); cmp.setAttribute('aria-valuenow', Math.round(100 - v)); seg.forEach((b) => b.classList.toggle('on', (+b.dataset.x > 50) === (v > 50))); };
     const at = (e) => { const r = cmp.getBoundingClientRect(); set(clamp(((e.clientX - r.left) / r.width) * 100, 3, 97)); };
     const mobile = () => innerWidth <= 760;
-    cmp.addEventListener('pointerdown', (e) => { if (mobile()) return; dragging = true; cmp.classList.remove('glide'); cmp.setPointerCapture(e.pointerId); at(e); });
-    cmp.addEventListener('pointermove', (e) => dragging && at(e));
-    cmp.addEventListener('pointerup', () => { dragging = false; });
+    let x0 = 0, v0 = 0, armed = false;
+    cmp.addEventListener('pointerdown', (e) => { cmp.classList.remove('glide');
+      if (mobile()) { armed = true; x0 = e.clientX; v0 = v; return; } // phones: a sideways drag moves the line; a scroll never does
+      dragging = true; cmp.setPointerCapture(e.pointerId); at(e); });
+    cmp.addEventListener('pointermove', (e) => {
+      if (armed && !dragging && Math.abs(e.clientX - x0) > 8) { dragging = true; cmp.setPointerCapture(e.pointerId); }
+      if (!dragging) return;
+      if (mobile()) set(clamp(v0 + ((e.clientX - x0) / cmp.offsetWidth) * 100, 0, 100)); else at(e); });
+    const stop = () => { dragging = false; armed = false; };
+    cmp.addEventListener('pointerup', stop); cmp.addEventListener('pointercancel', stop);
     cmp.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') set(v - 5); if (e.key === 'ArrowRight') set(v + 5); });
     seg.forEach((b) => b.addEventListener('click', () => { cmp.classList.add('glide'); set(+b.dataset.x); }));
     if (mobile()) set(100);
@@ -293,7 +306,10 @@
       if (!on) { run.alive = false; return; }
       nag();
       // one slow sweep the first time, so both sides are seen
-      if (swept || RM || mobile()) return; swept = true;
+      if (swept || RM) return; swept = true;
+      if (mobile()) { // phones: the line slides across once and back, so it reads as a slider
+        const t0 = performance.now(); const step = (now) => { if (dragging) return; const k = clamp((now - t0) / 2600); set(100 - 62 * Math.sin(k * Math.PI)); if (k < 1) requestAnimationFrame(step); };
+        setTimeout(() => requestAnimationFrame(step), 600); return; }
       const t0 = performance.now();
       const step = (now) => { if (dragging) return; const k = clamp((now - t0) / 3400); set(58 + 30 * Math.sin(k * Math.PI * 2) * (1 - k)); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
@@ -303,6 +319,9 @@
   (() => {
     const list = $('#svList'); if (!list) return;
     const btns = $$('button', list), stage = $('#svStage'), ent = $('#svEnt'), mos = $$('.sv-mo', stage);
+    let shown = 0; const fit = () => { stage.style.setProperty('--sh', innerWidth <= 760 ? mos[shown].offsetHeight + 44 + 'px' : ''); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); mos.forEach((m) => ro.observe(m)); }
+    addEventListener('resize', fit);
     const E = [['Shipped the website launch, all 12 tasks complete', 'Linear project · Jul 18'], ['Grew article reads by 84% in 30 days', 'Analytics report · Apr 28'],
       ['Client praised the final delivery', 'Email from Hannah Osei · Feb 14'], ['Users said the new flow is much easier', 'Slack message from Elif · Oct 21']];
     const count = (el, to, ms = 1100) => { const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
@@ -317,7 +336,7 @@
     let i = 0, run = { alive: false }, timer;
     const show = async (n, auto) => { run.alive = false; const me = run = { alive: true }; i = n; clearTimeout(timer);
       btns.forEach((b) => { b.classList.remove('on'); b.style.setProperty('--d', auto ? '5.2s' : '0s'); }); void btns[n].offsetWidth; btns[n].classList.add('on');
-      mos.forEach((m, j) => m.classList.toggle('on', j === n)); ent.classList.remove('on'); $('#svT').textContent = E[n][0]; $('#svE').textContent = E[n][1];
+      mos.forEach((m, j) => m.classList.toggle('on', j === n)); shown = n; fit(); ent.classList.remove('on'); $('#svT').textContent = E[n][0]; $('#svE').textContent = E[n][1];
       await wait(300); await play[n](mos[n], me); if (!me.alive) return; await wait(200); ent.classList.add('on');
       if (auto) timer = setTimeout(() => show((n + 1) % 4, true), RM ? 6000 : 2600); };
     btns.forEach((b, j) => b.addEventListener('click', () => show(j, false)));
