@@ -365,21 +365,25 @@
     const items = $$('.c, .nt__i', p);
     const pen = $('.nt__pen', p);
     if (RM) { items.forEach((el) => el.classList.add('on')); return; }
-    let last = -1;
+    let last = -1, py = -1;
     const tick = () => {
       const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight;
       const k = clamp((-r.top + innerHeight * 0.15) / (run * 0.85), 0, 1), n = Math.max(last, Math.round(k * items.length));
       if (n !== last) { items.forEach((el, i) => el.classList.toggle('on', i < n)); last = n;
         // the Chronicle hand writes: its fingertip rests on the last thing written, low on the line, like dragging a highlight
         const at = items[Math.max(0, n - 1)], pr = p.getBoundingClientRect(), r = at.getBoundingClientRect();
-        pen.style.translate = `${r.right - pr.left - pen.offsetWidth * .18}px ${r.top + r.height * .62 - pr.top}px`;
+        const x = r.right - pr.left - pen.offsetWidth * .18, y = r.top + r.height * .62 - pr.top;
+        // a new line: the hand lifts and lands there, it never drags back across the words
+        if (Math.abs(y - py) > 4) { pen.style.transition = 'opacity .3s'; pen.style.translate = `${x}px ${y}px`; pen.offsetWidth; pen.style.transition = ''; }
+        else pen.style.translate = `${x}px ${y}px`; py = y;
         pen.classList.toggle('on', n > 0 && n < items.length); }
     };
     // pinned, the note sits in the middle of the screen; before and after, it keeps the section's own spacing
     const stick = $('.nt__stick', sec);
-    const centre = () => { stick.style.top = (innerHeight - stick.offsetHeight) / 2 + 'px'; };
+    // small viewport height: a phone's address bar sliding in and out never shifts the note
+    let cw = 0; const centre = () => { if (innerWidth === cw) return; cw = innerWidth; stick.style.top = `calc((100svh - ${stick.offsetHeight}px) / 2)`; };
     centre(); addEventListener('resize', centre);
-    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+    addEventListener('scroll', tick, { passive: true }); tick();
   })();
   // ---------- footer mark: squares sampled from the icon pop in centre-out, then the icon settles ----------
   (() => {
@@ -409,6 +413,6 @@
       const k = Math.max(l.k, clamp((innerHeight * 0.95 - l.d.getBoundingClientRect().top) / (innerHeight * 0.4), 0, 1));
       if (k !== l.k) { l.k = k; set(l); }
     });
-    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+    addEventListener('scroll', tick, { passive: true }); tick();
   })();
 })();
