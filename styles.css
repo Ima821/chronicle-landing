@@ -1081,12 +1081,3 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   .hero { padding-top: 128px; }
 }
 @media (max-width: 760px) { main.lg { padding-top: 128px; } }
-/* sign in on phones: starts 56px under the nav like every other page, no floating gap */
-@media (max-width: 760px) {
-  .bp--signin { align-items: start; min-height: 0; padding: 128px 0 96px; }
-  .si__icon { width: 64px; height: 64px; border-radius: 16px; }
-  .si .bp-h { margin-top: 24px; font-size: 44px; }
-  .si .bp-sub { font-size: 17px; }
-  .si__new { margin-top: 32px; }
-}
-@media (max-width: 760px) { .nav .btn--sm:not(.btn--light) { box-shadow: none; padding: 0 16px; } }
