@@ -391,7 +391,7 @@
       out.push(items.length); return out; };
     let ends = [], last = -1, py = -1;
     // more lines (a phone) means a longer pinned scroll, so every line gets the same slow stretch
-    const fit = () => { ends = breaks(); sec.style.height = `${100 + ends.length * (innerWidth < 760 ? 34 : 46)}svh`; };
+    const fit = () => { ends = breaks(); sec.style.height = `${100 + ends.length * (innerWidth < 760 ? 52 : 70)}svh`; };
     fit();
     const place = (at, glide) => {
       const pr = p.getBoundingClientRect(), r = at.getBoundingClientRect();
