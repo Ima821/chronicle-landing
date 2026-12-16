@@ -382,18 +382,35 @@
     const items = $$('.c, .nt__i', p);
     const pen = $('.nt__pen', p);
     if (RM) { items.forEach((el) => el.classList.add('on')); return; }
-    let last = -1, py = -1;
+    // one sentence per scroll step: each step of the pinned scroll writes the next sentence out in full, by hand
+    const lines = $$(':scope > p', p).map((ln) => items.filter((el) => ln.contains(el)));
+    let shown = 0, target = 0, busy = false, py = -1;
+    const place = (at, glide) => {
+      const pr = p.getBoundingClientRect(), r = at.getBoundingClientRect();
+      const x = r.right - pr.left - pen.offsetWidth * .18, y = r.top + r.height * .62 - pr.top;
+      // a new line: the hand lifts and lands there, it never drags back across the words
+      pen.style.transition = Math.abs(y - py) > 4 || !glide ? 'opacity .3s' : 'translate .09s linear, opacity .3s';
+      pen.style.translate = `${x}px ${y}px`; py = y;
+    };
+    const write = async () => {
+      if (busy) return; busy = true;
+      while (shown < target) {
+        const ln = lines[shown], step = Math.min(34, 900 / ln.length);
+        pen.classList.add('on');
+        for (let i = 0; i < ln.length; i++) { ln[i].classList.add('on'); place(ln[i], i > 0); await new Promise((r) => setTimeout(r, step)); }
+        shown++;
+        // a short breath between sentences when the reader scrolled past several at once
+        if (shown < target) await new Promise((r) => setTimeout(r, 160));
+      }
+      pen.classList.toggle('on', shown < lines.length);
+      busy = false;
+    };
     const tick = () => {
       const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight;
-      const k = clamp((-r.top + innerHeight * 0.15) / (run * 0.85), 0, 1), n = Math.max(last, Math.round(k * items.length));
-      if (n !== last) { items.forEach((el, i) => el.classList.toggle('on', i < n)); last = n;
-        // the Chronicle hand writes: its fingertip rests on the last thing written, low on the line, like dragging a highlight
-        const at = items[Math.max(0, n - 1)], pr = p.getBoundingClientRect(), r = at.getBoundingClientRect();
-        const x = r.right - pr.left - pen.offsetWidth * .18, y = r.top + r.height * .62 - pr.top;
-        // a new line: the hand lifts and lands there, it never drags back across the words
-        if (Math.abs(y - py) > 4) { pen.style.transition = 'opacity .3s'; pen.style.translate = `${x}px ${y}px`; pen.offsetWidth; pen.style.transition = ''; }
-        else pen.style.translate = `${x}px ${y}px`; py = y;
-        pen.classList.toggle('on', n > 0 && n < items.length); }
+      const k = clamp((-r.top + innerHeight * 0.2) / run, 0, 1);
+      // the first sentence starts as the note pins; the rest arrive one per equal step of scroll
+      const t = Math.min(lines.length, Math.floor(k * lines.length) + (r.top <= innerHeight * 0.2 ? 1 : 0));
+      if (t > target) { target = t; write(); }
     };
     // pinned, the note sits in the middle of the screen; before and after, it keeps the section's own spacing
     const stick = $('.nt__stick', sec);
