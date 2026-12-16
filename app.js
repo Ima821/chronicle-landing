@@ -382,41 +382,38 @@
     const items = $$('.c, .nt__i', p);
     const pen = $('.nt__pen', p);
     if (RM) { items.forEach((el) => el.classList.add('on')); return; }
-    // one line per scroll step: each step of the pinned scroll writes the next line of text, as it wraps on this screen
-    // ends[i] = index of the first item after line i; worked out from where each letter sits, again on resize
+    // scroll to write, one line at a time: each line owns an equal stretch of the pinned scroll.
+    // its letters are written only as you scroll through that stretch, then the hand rests before the next line.
+    // ends[i] = index of the first item after line i, worked out from where each letter sits (again on resize)
     const breaks = () => { const out = []; let c = null;
       items.forEach((el, i) => { const r = el.getBoundingClientRect(), m = r.top + r.height / 2;
         if (c !== null && m - c > 12) out.push(i); if (c === null || m - c > 12) c = m; });
       out.push(items.length); return out; };
-    let ends = breaks(), done = 0, target = 0, busy = false, py = -1;
-    addEventListener('resize', () => { ends = breaks(); });
+    let ends = [], last = -1, py = -1;
+    // more lines (a phone) means a longer pinned scroll, so every line gets the same slow stretch
+    const fit = () => { ends = breaks(); sec.style.height = `${100 + ends.length * (innerWidth < 760 ? 34 : 46)}svh`; };
+    fit();
     const place = (at, glide) => {
       const pr = p.getBoundingClientRect(), r = at.getBoundingClientRect();
       const x = r.right - pr.left - pen.offsetWidth * .18, y = r.top + r.height * .62 - pr.top;
       // a new line: the hand lifts and lands there, it never drags back across the words
-      pen.style.transition = Math.abs(y - py) > 4 || !glide ? 'opacity .3s' : 'translate .16s linear, opacity .3s';
+      pen.style.transition = Math.abs(y - py) > 4 || !glide ? 'opacity .3s' : 'translate .12s linear, opacity .3s';
       pen.style.translate = `${x}px ${y}px`; py = y;
-    };
-    const write = async () => {
-      if (busy) return; busy = true;
-      while (done < ends[Math.min(target, ends.length) - 1]) {
-        const stop = ends.find((e) => e > done);
-        pen.classList.add('on');
-        // written slowly, letter by letter, like a hand
-        for (let first = true; done < stop; first = false) { items[done].classList.add('on'); place(items[done], !first); done++; await new Promise((r) => setTimeout(r, 62)); }
-        // a short breath between lines when the reader scrolled past several at once
-        if (done < ends[Math.min(target, ends.length) - 1]) await new Promise((r) => setTimeout(r, 350));
-      }
-      pen.classList.toggle('on', done < items.length);
-      busy = false;
     };
     const tick = () => {
       const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight;
-      const k = clamp((-r.top + innerHeight * 0.2) / run, 0, 1);
-      // the first line starts as the note pins; the rest arrive one per equal step of scroll
-      const t = Math.min(ends.length, Math.floor(k * ends.length) + (r.top <= innerHeight * 0.2 ? 1 : 0));
-      if (t > target) { target = t; write(); }
+      // the note is fully written a little before it unpins
+      const k = clamp(-r.top / (run * 0.94), 0, 1) * ends.length;
+      const li = Math.min(ends.length - 1, Math.floor(k)), from = li ? ends[li - 1] : 0;
+      // the first 80% of a line's stretch writes it, the last 20% is the hand resting
+      const n = Math.max(last, k >= ends.length ? items.length : from + Math.round(clamp((k - li) / 0.8) * (ends[li] - from)));
+      if (n === last) return;
+      for (let i = Math.max(0, last); i < n; i++) items[i].classList.add('on');
+      const glide = last >= 0 && n - last < 6; last = n;
+      if (n > 0) place(items[n - 1], glide);
+      pen.classList.toggle('on', n > 0 && n < items.length);
     };
+    addEventListener('resize', () => { fit(); tick(); });
     // pinned, the note sits in the middle of the screen; before and after, it keeps the section's own spacing
     const stick = $('.nt__stick', sec);
     // small viewport height: a phone's address bar sliding in and out never shifts the note

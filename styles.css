@@ -603,7 +603,7 @@ svg use { pointer-events: none; }
 .nt__h { width: min(1000px, 100%); margin: 0 auto 22px; text-align: center; font: 500 14px/20px "Inter", sans-serif; letter-spacing: 0; color: var(--faint); }
 .nt__p { position: relative; width: min(1000px, 100%); margin: 0 auto; display: grid; text-align: center; gap: 10px; font: 500 clamp(24px, 2.3vw, 34px)/1.4 "Inter", sans-serif; letter-spacing: -0.02em; color: var(--ink); }
 .nt__p .w { white-space: nowrap; }
-.nt__p .c { clip-path: inset(-.6em 100% -.6em 0); transition: clip-path .28s linear; }
+.nt__p .c { clip-path: inset(-.6em 100% -.6em 0); transition: clip-path .2s linear; }
 .nt__p .c.on { clip-path: inset(-.6em -.5em -.6em -.3em); }
 .nt__end .w { font-family: inherit; font-style: normal; color: var(--berry); }
 /* the small pictures sit in the line and light up with their words */
